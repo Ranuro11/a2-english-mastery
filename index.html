@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2 English Mastery — Платформа тестирования</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <script>
+    // Self-contained inline Lucide icon shim (CSP-safe, no external CDN required)
+    (function () {
+      const ICONS = {
+        'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+        'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+        'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        'award': '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+        'book-open-check': '<path d="M8 3H2v15h7c1.7 0 3 1.3 3 3V7c0-2.2-1.8-4-4-4Z"/><path d="m16 12 2 2 4-4"/><path d="M22 6V3h-6c-2.2 0-4 1.8-4 4v14c0-1.7 1.3-3 3-3h7v-2.3"/>',
+        'check': '<path d="M20 6 9 17l-5-5"/>',
+        'check-check': '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+        'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+        'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+        'headphones': '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+        'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+        'layers-2': '<path d="m16.02 12 5.48 3.13a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74L7.98 12"/><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74Z"/>',
+        'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+        'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        'pen-line': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+        'puzzle': '<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>',
+        'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+        'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+        'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        'thumbs-up': '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+        'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+        'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        'x-circle': '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+        'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'
+      };
+
+      window.lucide = {
+        createIcons: function () {
+          document.querySelectorAll('i[data-lucide]').forEach(function (el) {
+            const name = el.getAttribute('data-lucide');
+            const body = ICONS[name];
+            if (!body) return;
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('width', '24');
+            svg.setAttribute('height', '24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '2');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.setAttribute('data-lucide', name);
+            svg.setAttribute('aria-hidden', 'true');
+            for (const attr of Array.from(el.attributes)) {
+              if (attr.name !== 'data-lucide') {
+                svg.setAttribute(attr.name, attr.value);
+              }
+            }
+            svg.innerHTML = body;
+            el.replaceWith(svg);
+          });
+        }
+      };
+    })();
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-btn {
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-900 dark:selection:text-indigo-100">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button id="nav-brand-btn" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-indigo-700 transition-colors">
+          A2
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 dark:text-white leading-tight text-sm sm:text-base">English A2</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Base → Pre-Intermediate</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto">
+        <button data-view="dashboard" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 whitespace-nowrap">
+          Тесты
+        </button>
+        <button data-view="analytics" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap">
+          Прогресс
+        </button>
+        <button data-view="mistakes" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 whitespace-nowrap">
+          <span>Ошибки</span>
+          <span id="nav-mistakes-badge" class="hidden px-1.5 py-0.5 text-[11px] font-semibold rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300">0</span>
+        </button>
+        <button data-view="rules" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap">
+          Правила A2
+        </button>
+        <button id="btn-toggle-theme" title="Переключить тему" class="ml-1 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-6 fade-in">
+      <!-- Stats Banner -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 mb-2">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> Уровень CEFR A2 (Base & A2+)
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Комплексная платформа английского A2</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Грамматика, лексика, чтение, аудирование (UK/US), письмо (Writing) и разговорная практика (Speaking).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3.5 py-2 text-center min-w-[76px]">
+              <div id="stat-streak" class="text-lg font-bold text-amber-600 dark:text-amber-400">0 дн.</div>
+              <div class="text-[11px] text-amber-700 dark:text-amber-300 font-medium">Серия</div>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[76px]">
+              <div id="stat-answered" class="text-lg font-bold text-slate-900 dark:text-white">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Вопросов</div>
+            </div>
+            <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl px-3.5 py-2 text-center min-w-[76px]">
+              <div id="stat-accuracy" class="text-lg font-bold text-emerald-700 dark:text-emerald-400">0%</div>
+              <div class="text-[11px] text-emerald-600 dark:text-emerald-300 font-medium">Точность</div>
+            </div>
+            <button id="btn-open-data" title="Экспорт и импорт прогресса" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-open-reset" title="Сбросить статистику" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode, Level, Accent & Daily Sprint -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-sm text-slate-900 dark:text-white">Режим прохождения и сложность</div>
+              <div id="mode-desc" class="text-xs text-slate-500 dark:text-slate-400">Мгновенная проверка и разбор правила сразу после ответа.</div>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 self-start sm:self-auto shrink-0">
+              <button id="mode-study-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+                Обучение
+              </button>
+              <button id="mode-exam-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                Экзамен (таймер)
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Сложность:</span>
+              <button data-level-filter="all" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Все A2</button>
+              <button data-level-filter="A2 Base" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">A2 Base (база)</button>
+              <button data-level-filter="A2+" class="level-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">A2+ (продвинутый)</button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Акцент:</span>
+              <button id="accent-uk-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">🇬🇧 UK</button>
+              <button id="accent-us-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">🇺🇸 US</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Sprint Card -->
+        <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-100">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> Спринт дня
+            </div>
+            <div id="daily-sprint-status" class="font-bold text-lg mt-1">5 вопросов • 2 мин</div>
+            <p class="text-xs text-amber-100 mt-0.5">Ежедневная разминка для поддержания серии.</p>
+          </div>
+          <button id="btn-start-daily" class="w-full py-2.5 rounded-xl bg-white text-orange-600 font-semibold text-xs hover:bg-amber-50 transition-colors shadow-sm">
+            Начать спринт
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Full Exam Card -->
+      <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-100">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Комплексная проверка
+            </div>
+            <h2 class="text-xl font-bold">Полный тест уровня A2 (20 вопросов)</h2>
+            <p class="text-sm text-indigo-100 max-w-xl">
+              Случайная выборка из расширенной базы (65+ заданий): грамматика, лексика, чтение текстов и аудирование.
+            </p>
+          </div>
+          <button id="btn-start-full-exam" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-indigo-700 font-semibold text-sm hover:bg-indigo-50 transition-colors shadow-sm">
+            <span>Начать тест</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Modules Grid -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Тематические тренажёры</h3>
+        <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Trainers Grid (Writing, Speaking, Word Order, Flashcards, Irregular Verbs) -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Интерактивные практикумы (Все навыки A2)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Writing -->
+          <button id="btn-open-writing" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-rose-400 dark:hover:border-rose-600 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                  <i data-lucide="pen-line" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">10 заданий</span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Письмо (Writing)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Пишите свои предложения по заданию с проверкой грамматических маркеров.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-rose-600 dark:text-rose-400">
+              <span>Практиковать письмо</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Speaking -->
+          <button id="btn-open-speaking" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-cyan-400 dark:hover:border-cyan-600 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                  <i data-lucide="mic" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">12 диалогов</span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Голос и произношение (Speaking)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Произносите фразы в микрофон с пословной оценкой точности речи.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+              <span>Говорить вслух</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Word Order -->
+          <button id="btn-open-word-order" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-sky-400 dark:hover:border-sky-600 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                  <i data-lucide="puzzle" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">12 фраз</span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Сборка предложений</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Расставьте слова в правильном порядке (вопросы, отрицания, наречия).</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-sky-600 dark:text-sky-400">
+              <span>Собирать фразы</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Flashcards -->
+          <button id="btn-open-flashcards" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                  <i data-lucide="layers-2" class="w-5 h-5"></i>
+                </div>
+                <span id="badge-flashcards-mastered" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/40 выучено</span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Карточки слов (SM-2)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">40+ ключевых слов A2 по темам с озвучкой (UK/US) и интервалами.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-teal-600 dark:text-teal-400">
+              <span>Учить слова</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+
+          <!-- Irregular Verbs -->
+          <button id="btn-open-irregular" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-fuchsia-400 dark:hover:border-fuchsia-600 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center">
+                  <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">25 глаголов</span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Неправильные глаголы</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Блиц-тренажёр форм V2 и V3 с проверкой ввода и таблицей.</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400">
+              <span>Тренировать формы</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: QUIZ -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-quiz" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>К модулям</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <span id="quiz-timer" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold tabular-nums">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span id="quiz-timer-text">15:00</span>
+          </span>
+          <span id="quiz-progress-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">1 / 10</span>
+        </div>
+      </div>
+
+      <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Grammar</span>
+            <span id="q-level-badge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">A2 Base</span>
+            <span id="q-topic-label" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Past Simple</span>
+          </div>
+          <button id="btn-speak-question" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Озвучить английский текст">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Озвучить</span>
+          </button>
+        </div>
+
+        <div id="q-context-box" class="hidden bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3">
+          <div id="q-audio-controls" class="hidden flex flex-wrap items-center gap-2">
+            <button id="btn-play-audio" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Прослушать</span>
+            </button>
+            <button id="btn-play-slow" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors">
+              <span>0.75x</span>
+            </button>
+            <button id="btn-toggle-transcript" class="ml-auto text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+              Показать текст
+            </button>
+          </div>
+          <div id="q-context-text" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"></div>
+        </div>
+
+        <div>
+          <h2 id="q-prompt" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-snug"></h2>
+          <p id="q-hint-ru" class="text-xs text-slate-500 dark:text-slate-400 mt-1.5"></p>
+        </div>
+
+        <div id="q-options" class="space-y-2.5"></div>
+
+        <div id="q-feedback" class="hidden rounded-xl p-4 border space-y-2 fade-in">
+          <div class="flex items-center gap-2 font-semibold text-sm" id="q-feedback-title"></div>
+          <p class="text-sm leading-relaxed" id="q-feedback-explanation"></p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Клавиши 1–4 для выбора, Enter — далее</span>
+          <button id="btn-next-question" class="ml-auto hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            <span id="btn-next-label">Следующий вопрос</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section id="view-results" class="hidden max-w-3xl mx-auto space-y-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center shadow-sm space-y-4">
+        <div id="res-icon-wrap" class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center"></div>
+        <div>
+          <h2 id="res-title" class="text-2xl font-bold text-slate-900 dark:text-white">Отличный результат!</h2>
+          <p id="res-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+            <div id="res-score" class="text-xl font-bold text-slate-900 dark:text-white">0/0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Правильно</div>
+          </div>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 rounded-xl p-3 border border-indigo-200 dark:border-indigo-800">
+            <div id="res-percent" class="text-xl font-bold text-indigo-700 dark:text-indigo-300">0%</div>
+            <div class="text-xs text-indigo-600 dark:text-indigo-400">Результат</div>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+            <div id="res-time" class="text-xl font-bold text-slate-900 dark:text-white">0:00</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Время</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button id="btn-retry-quiz" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Пройти ещё раз</span>
+          </button>
+          <button id="btn-back-dashboard" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <span>На главную</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Разбор ответов</h3>
+        <div id="res-breakdown" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: WRITING TRAINER -->
+    <section id="view-writing" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-writing" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>На главную</span>
+        </button>
+        <span id="wr-progress" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">1 / 10</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="wr-topic" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Writing</span>
+          <span id="wr-level" class="text-xs font-medium text-slate-500 dark:text-slate-400">A2 Base</span>
+        </div>
+
+        <div>
+          <h2 id="wr-prompt" class="text-lg font-bold text-slate-900 dark:text-white"></h2>
+          <p id="wr-hint" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+
+        <div>
+          <textarea id="wr-textarea" rows="3" placeholder="Напишите ваше предложение на английском (например: Yesterday I watched a film with my friends.)..." class="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <div id="wr-feedback" class="hidden rounded-xl p-4 border space-y-2.5 fade-in">
+          <div id="wr-feedback-title" class="font-semibold text-sm"></div>
+          <ul id="wr-feedback-list" class="text-xs space-y-1 list-disc pl-4"></ul>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
+            <div class="text-xs">
+              <span class="text-slate-500 dark:text-slate-400">Пример эталона:</span>
+              <span id="wr-model-answer" class="font-semibold text-slate-800 dark:text-slate-100 ml-1"></span>
+            </div>
+            <button id="btn-wr-speak-model" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button id="btn-wr-check" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors">
+            Проверить текст
+          </button>
+          <button id="btn-wr-next" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Следующее задание
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: SPEAKING & PRONUNCIATION TRAINER -->
+    <section id="view-speaking" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-speaking" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>На главную</span>
+        </button>
+        <span id="sp-progress" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">1 / 12</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="sp-topic" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300">Speaking</span>
+          <button id="btn-sp-listen" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Послушать образец</span>
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs text-slate-500 dark:text-slate-400" id="sp-context-ru">Прочитайте вслух или ответьте на ситуацию:</div>
+          <h2 id="sp-target-phrase" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h2>
+          <p id="sp-ru-translation" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center py-4 gap-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <button id="btn-sp-record" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-cyan-600 text-white font-semibold text-sm hover:bg-cyan-700 transition-all shadow-sm">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+            <span id="sp-record-label">Начать запись голоса</span>
+          </button>
+          <p id="sp-mic-hint" class="text-xs text-slate-500 dark:text-slate-400 text-center px-4">
+            Нажмите и чётко произнесите фразу на английском (работает в Chrome / Edge / Safari).
+          </p>
+        </div>
+
+        <!-- Result / Word Match -->
+        <div id="sp-result-box" class="hidden rounded-xl p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 space-y-3 fade-in">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Распознано:</span>
+            <span id="sp-match-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">100%</span>
+          </div>
+          <div id="sp-recognized-text" class="text-sm font-medium text-slate-800 dark:text-slate-200 italic"></div>
+          <div id="sp-word-breakdown" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- Text Fallback if SpeechRecognition unavailable -->
+        <div id="sp-fallback-box" class="hidden rounded-xl p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300 space-y-2">
+          <div>Распознавание речи недоступно в текущем браузере или окне. Вы можете прослушать образец и потренировать произношение вслух самостоятельно.</div>
+        </div>
+
+        <div class="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button id="btn-sp-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Следующая фраза
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ANALYTICS / PROGRESS -->
+    <section id="view-analytics" class="hidden space-y-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Аналитика прогресса и слабые места</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Детальная статистика по разделам и темам уровня A2 на основе ваших ответов.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Chart -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">Точность по разделам (%)</h3>
+          <div class="relative h-64">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Weak Topics -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">Темы, требующие внимания</h3>
+          <div id="analytics-weak-topics" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: WORD ORDER -->
+    <section id="view-word-order" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-wo" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>На главную</span>
+        </button>
+        <span id="wo-progress" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">1 / 12</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="wo-topic" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Word Order</span>
+          <button id="btn-wo-speak" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Озвучить</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">Переведите и соберите предложение:</div>
+          <h2 id="wo-ru-prompt" class="text-lg font-bold text-slate-900 dark:text-white"></h2>
+        </div>
+
+        <div id="wo-answer-zone" class="min-h-[68px] p-3.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex flex-wrap gap-2 items-center">
+          <span class="text-xs text-slate-400">Нажмите на слова ниже, чтобы собрать фразу...</span>
+        </div>
+
+        <div id="wo-bank-zone" class="flex flex-wrap gap-2 pt-1"></div>
+
+        <div id="wo-feedback" class="hidden rounded-xl p-4 border space-y-1.5 fade-in">
+          <div id="wo-feedback-title" class="font-semibold text-sm"></div>
+          <p id="wo-feedback-exp" class="text-sm"></p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <button id="btn-wo-clear" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Очистить
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btn-wo-check" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-colors">
+              Проверить
+            </button>
+            <button id="btn-wo-next" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Следующая фраза
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: FLASHCARDS -->
+    <section id="view-flashcards" class="hidden max-w-2xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-fc" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>На главную</span>
+        </button>
+        <div id="fc-counter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">В очереди: 40</div>
+      </div>
+
+      <div id="fc-filters" class="flex flex-wrap gap-2"></div>
+
+      <div id="fc-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm min-h-[260px] flex flex-col justify-between cursor-pointer select-none transition-all hover:border-teal-300 dark:hover:border-teal-700">
+        <div class="flex items-center justify-between">
+          <span id="fc-topic-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Travel</span>
+          <button id="btn-fc-speak" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Произнести">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="text-center py-6 space-y-3">
+          <div id="fc-word" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"></div>
+          <div id="fc-phonetic" class="text-sm text-slate-400 font-mono"></div>
+          <div id="fc-back" class="hidden pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 fade-in">
+            <div id="fc-translation" class="text-lg font-bold text-teal-600 dark:text-teal-400"></div>
+            <div id="fc-example" class="text-sm text-slate-600 dark:text-slate-300 italic"></div>
+          </div>
+        </div>
+
+        <div class="text-center text-xs text-slate-400" id="fc-tap-hint">Нажмите на карточку, чтобы увидеть перевод</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-fc-repeat" class="py-3 px-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-semibold text-sm hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Повторить позже</span>
+        </button>
+        <button id="btn-fc-know" class="py-3 px-4 rounded-xl bg-teal-600 text-white font-semibold text-sm hover:bg-teal-700 transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Знаю это слово</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: IRREGULAR VERBS -->
+    <section id="view-irregular" class="hidden max-w-3xl mx-auto space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-exit-irreg" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>На главную</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <span id="irreg-score" class="text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400">Счёт: 0 / 0</span>
+          <button id="btn-toggle-irreg-table" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Таблица глаголов
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-fuchsia-50 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300">V1 → V2 → V3</span>
+          <button id="btn-irreg-speak" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Озвучить</span>
+          </button>
+        </div>
+
+        <div class="text-center space-y-1 py-2">
+          <div id="irreg-v1" class="text-3xl font-extrabold text-slate-900 dark:text-white">buy</div>
+          <div id="irreg-ru" class="text-sm text-slate-500 dark:text-slate-400">покупать</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="irreg-input-v2" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Past Simple (V2)</label>
+            <input id="irreg-input-v2" type="text" autocomplete="off" placeholder="например: bought" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+          </div>
+          <div>
+            <label for="irreg-input-v3" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Past Participle (V3)</label>
+            <input id="irreg-input-v3" type="text" autocomplete="off" placeholder="например: bought" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+          </div>
+        </div>
+
+        <div id="irreg-feedback" class="hidden rounded-xl p-3.5 border text-sm fade-in"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btn-irreg-check" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 text-white text-sm font-semibold hover:bg-fuchsia-700 transition-colors">
+            Проверить
+          </button>
+          <button id="btn-irreg-next" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Следующий глагол
+          </button>
+        </div>
+      </div>
+
+      <div id="irreg-table-wrap" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+              <th class="py-2 pr-3">V1 (Infinitive)</th>
+              <th class="py-2 pr-3">V2 (Past Simple)</th>
+              <th class="py-2 pr-3">V3 (Participle)</th>
+              <th class="py-2">Перевод</th>
+            </tr>
+          </thead>
+          <tbody id="irreg-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW: MISTAKES -->
+    <section id="view-mistakes" class="hidden space-y-5 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Работа над ошибками</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Здесь собираются вопросы, в которых были допущены ошибки. Решите их повторно, чтобы закрепить правило.</p>
+        </div>
+        <button id="btn-practice-mistakes" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>Тренировать ошибки</span>
+        </button>
+      </div>
+      <div id="mistakes-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW: RULES CHEAT SHEET -->
+    <section id="view-rules" class="hidden space-y-5 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Справочник грамматики и лексики A2</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Ключевые правила уровня Pre-Intermediate с примерами и частыми ловушками.</p>
+        </div>
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="rules-search" type="text" placeholder="Поиск правила (например: Present Perfect, must, going to)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+        </div>
+      </div>
+      <div id="rules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Data Export / Import Modal -->
+  <div id="modal-data" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 dark:text-white text-lg">Экспорт и импорт данных</h3>
+        <button id="btn-close-data" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Сохраните ваш прогресс, серию дней и ошибки в файл JSON или загрузите резервную копию и собственные вопросы.
+      </p>
+      <div class="space-y-3 pt-1">
+        <button id="btn-export-json" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Скачать прогресс (.json)</span>
+        </button>
+        <label class="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Загрузить файл (.json)</span>
+          <input id="input-import-json" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-slate-900 dark:text-white text-lg">Сбросить прогресс?</h3>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400">Статистика ответов, серия дней, аналитика, выученные карточки и список ошибок будут очищены.</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Отмена</button>
+        <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition-colors">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // ==========================================
+    // DATA: MODULES, EXPANDED QUESTIONS (65+), WRITING, SPEAKING, FLASHCARDS, VERBS
+    // ==========================================
+    const MODULES = [
+      { id: 'grammar-tenses', title: 'Времена глаголов (Tenses)', desc: 'Past Simple, Past Continuous, Present Perfect, Future (will / going to)', icon: 'clock', color: 'indigo', category: 'Grammar' },
+      { id: 'grammar-structures', title: 'Модальные глаголы и конструкции', desc: 'Must / have to / should, степени сравнения, предлоги, First Conditional', icon: 'layers', color: 'violet', category: 'Grammar' },
+      { id: 'vocabulary', title: 'Лексика A2 (Vocabulary)', desc: 'Путешествия, работа, покупки, здоровье, повседневные фразовые глаголы', icon: 'book-open', color: 'emerald', category: 'Vocabulary' },
+      { id: 'reading-listening', title: 'Чтение и аудирование (UK/US)', desc: 'Короткие тексты, письма, объявления и диалоги уровня A2', icon: 'headphones', color: 'amber', category: 'Reading & Listening' }
+    ];
+
+    const BASE_QUESTIONS = [
+      // --- GRAMMAR: TENSES ---
+      { id: 'gt1', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Past Simple vs. Continuous', prompt: 'While I ___ to work yesterday, I saw an old friend.', hintRu: 'Длительное действие в прошлом.', options: ['walked', 'was walking', 'am walking', 'have walked'], correct: 1, speakText: 'While I was walking to work yesterday, I saw an old friend.', explanation: 'Past Continuous (was/were + V-ing) используется для длительного фонового действия, прерванного коротким (saw).' },
+      { id: 'gt2', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Perfect (ever)', prompt: '___ you ever ___ to London?', hintRu: 'Вопрос о жизненном опыте.', options: ['Did / be', 'Have / been', 'Are / been', 'Were / be'], correct: 1, speakText: 'Have you ever been to London?', explanation: 'Для вопросов о жизненном опыте со словом ever используется Present Perfect: Have/Has + подлежащее + V3.' },
+      { id: 'gt3', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Past Simple (Negative)', prompt: 'We ___ to the cinema last night because we were too tired.', hintRu: 'Отрицание в Past Simple.', options: ["didn't went", "weren't go", "didn't go", "haven't gone"], correct: 2, speakText: "We didn't go to the cinema last night because we were too tired.", explanation: 'После didn’t основной глагол всегда стоит в начальной форме (go).' },
+      { id: 'gt4', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Future: be going to', prompt: 'Look at those dark clouds! It ___ soon.', hintRu: 'Предсказание на основе факта.', options: ['will raining', 'is going to rain', 'rains', 'rained'], correct: 1, speakText: 'Look at those dark clouds! It is going to rain soon.', explanation: 'Be going to используется, когда есть очевидные признаки будущего события.' },
+      { id: 'gt5', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Perfect (yet)', prompt: 'Have you finished your homework ___?', hintRu: 'Маркер в конце вопроса.', options: ['already', 'just', 'yet', 'ever'], correct: 2, speakText: 'Have you finished your homework yet?', explanation: 'Yet ставится в конце вопросительных и отрицательных предложений в Present Perfect.' },
+      { id: 'gt6', level: 'A2+', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Continuous for Future', prompt: 'I ___ the dentist at 4 p.m. tomorrow. I booked the appointment last week.', hintRu: 'Запланированная встреча.', options: ['am seeing', 'will see', 'see', 'saw'], correct: 0, speakText: 'I am seeing the dentist at 4 p.m. tomorrow.', explanation: 'Для договорённостей с точным временем используется Present Continuous.' },
+      { id: 'gt7', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Simple vs. Continuous', prompt: 'Be quiet, please! The baby ___.', hintRu: 'Действие прямо сейчас.', options: ['sleeps', 'is sleeping', 'slept', 'has slept'], correct: 1, speakText: 'Be quiet, please! The baby is sleeping.', explanation: 'Действие происходит в момент речи — нужен Present Continuous.' },
+      { id: 'gt8', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Perfect (for/since)', prompt: 'My sister has lived in Almaty ___ 2019.', hintRu: 'Точка начала действия.', options: ['for', 'from', 'since', 'during'], correct: 2, speakText: 'My sister has lived in Almaty since 2019.', explanation: 'Since — с точкой отсчёта (since 2019), for — с длительностью (for 5 years).' },
+      { id: 'gt9', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Future: will', prompt: '— The phone is ringing! — Okay, I ___ it.', hintRu: 'Спонтанное решение.', options: ['am answering', 'going to answer', 'will answer', 'answer'], correct: 2, speakText: 'Okay, I will answer it.', explanation: 'Для спонтанных решений в момент речи используется will.' },
+      { id: 'gt10', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Past Simple (Irregular)', prompt: 'She ___ a great book on the train and finished it in two days.', hintRu: 'Прошедшая форма buy.', options: ['buyed', 'bought', 'buys', 'has buy'], correct: 1, speakText: 'She bought a great book on the train.', explanation: 'Глагол buy — неправильный: buy – bought – bought.' },
+      { id: 'gt11', level: 'A2+', module: 'grammar-tenses', category: 'Grammar', topic: 'Used to', prompt: 'When I was a child, I ___ play football every afternoon.', hintRu: 'Привычка в прошлом.', options: ['used to', 'use to', 'am used to', 'was used'], correct: 0, speakText: 'When I was a child, I used to play football every afternoon.', explanation: 'Used to + V описывает регулярные действия в прошлом, которых больше нет.' },
+      { id: 'gt12', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Past Simple (to be)', prompt: '___ you at home last Sunday evening?', hintRu: 'Вопрос с глаголом to be в прошлом.', options: ['Did', 'Were', 'Was', 'Are'], correct: 1, speakText: 'Were you at home last Sunday evening?', explanation: 'С местоимением you в Past Simple используется форма were (без did).' },
+      { id: 'gt13', level: 'A2+', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Perfect (just)', prompt: 'Would you like some tea? — No thanks, I’ve ___ had a cup.', hintRu: 'Только что.', options: ['yet', 'just', 'ever', 'since'], correct: 1, speakText: "No thanks, I've just had a cup.", explanation: 'Just ставится между have/has и V3 в значении «только что».' },
+      { id: 'gt14', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Present Simple (3rd person)', prompt: 'My brother ___ to the gym three times a week.', hintRu: 'Регулярное действие (he/she/it).', options: ['go', 'goes', 'is going', 'going'], correct: 1, speakText: 'My brother goes to the gym three times a week.', explanation: 'В Present Simple для he/she/it добавляется окончание -s/-es (goes).' },
+      { id: 'gt15', level: 'A2+', module: 'grammar-tenses', category: 'Grammar', topic: 'Past Simple vs. Present Perfect', prompt: 'I ___ that film three years ago.', hintRu: 'Есть точное время в прошлом (ago).', options: ['have seen', 'saw', 'seen', 'was seeing'], correct: 1, speakText: 'I saw that film three years ago.', explanation: 'При наличии точного времени в прошлом (ago, yesterday, in 2020) всегда используется Past Simple.' },
+      { id: 'gt16', level: 'A2 Base', module: 'grammar-tenses', category: 'Grammar', topic: 'Future: be going to (Negative)', prompt: 'We ___ stay at a hotel; we are going to camp.', hintRu: 'Отрицание с going to.', options: ["don't going to", "aren't going to", "won't going to", "not going to"], correct: 1, speakText: "We aren't going to stay at a hotel.", explanation: 'Отрицание строится через глагол to be: am not / isn’t / aren’t going to.' },
+
+      // --- GRAMMAR: STRUCTURES ---
+      { id: 'gs1', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Comparatives', prompt: 'This hotel is much ___ than the one we stayed in last year.', hintRu: 'Сравнительная степень.', options: ['more comfortable', 'comfortabler', 'most comfortable', 'the more comfortable'], correct: 0, speakText: 'This hotel is much more comfortable than the one we stayed in last year.', explanation: 'Длинные прилагательные образуют сравнительную степень через more ... than.' },
+      { id: 'gs2', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Superlatives', prompt: 'That was ___ meal I have ever eaten!', hintRu: 'Превосходная степень good.', options: ['the goodest', 'better', 'the best', 'best'], correct: 2, speakText: 'That was the best meal I have ever eaten!', explanation: 'Good – better – the best. Перед превосходной степенью нужен артикль the.' },
+      { id: 'gs3', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Modals (don’t have to)', prompt: 'You ___ pay for the museum ticket. Entry is free on Sundays.', hintRu: 'Нет необходимости.', options: ["mustn't", "don't have to", "shouldn't", "can't"], correct: 1, speakText: "You don't have to pay for the museum ticket.", explanation: "Don't have to = не обязательно. Mustn't = запрещено." },
+      { id: 'gs4', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Modals (should)', prompt: 'You look exhausted. You ___ go to bed earlier tonight.', hintRu: 'Дружеский совет.', options: ['should', 'must to', 'have', 'need'], correct: 0, speakText: 'You look exhausted. You should go to bed earlier tonight.', explanation: 'Should используется для советов; частица to после него не нужна.' },
+      { id: 'gs5', level: 'A2+', module: 'grammar-structures', category: 'Grammar', topic: 'First Conditional', prompt: 'If it ___ tomorrow, we will stay at home and watch a film.', hintRu: 'Условие 1-го типа.', options: ['will rain', 'rained', 'rains', 'is rain'], correct: 2, speakText: 'If it rains tomorrow, we will stay at home.', explanation: 'После if в First Conditional ставится Present Simple (rains), а will — в главной части.' },
+      { id: 'gs6', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Countable / Uncountable', prompt: 'How ___ time do we have before the train leaves?', hintRu: 'Неисчисляемое time.', options: ['many', 'much', 'few', 'a lot'], correct: 1, speakText: 'How much time do we have before the train leaves?', explanation: 'С неисчисляемыми существительными (time, money) используется How much.' },
+      { id: 'gs7', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Prepositions of Time', prompt: 'Our flight arrives ___ Monday morning ___ 8:30.', hintRu: 'День недели и точное время.', options: ['in / at', 'on / at', 'at / on', 'on / in'], correct: 1, speakText: 'Our flight arrives on Monday morning at 8:30.', explanation: 'С днями недели — on, с точным временем — at.' },
+      { id: 'gs8', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Gerund (-ing)', prompt: 'She really enjoys ___ new recipes at the weekend.', hintRu: 'Глагол после enjoy.', options: ['to try', 'try', 'trying', 'tried'], correct: 2, speakText: 'She really enjoys trying new recipes at the weekend.', explanation: 'После enjoy, love, hate, mind используется форма с -ing.' },
+      { id: 'gs9', level: 'A2+', module: 'grammar-structures', category: 'Grammar', topic: 'Relative Pronouns', prompt: 'That is the café ___ we met for the first time.', hintRu: 'Союзное слово для места.', options: ['which', 'who', 'where', 'what'], correct: 2, speakText: 'That is the café where we met for the first time.', explanation: 'Where — для места, who — для людей, which — для предметов.' },
+      { id: 'gs10', level: 'A2+', module: 'grammar-structures', category: 'Grammar', topic: 'Too / Enough', prompt: 'This coffee isn’t sweet ___. Can I have some sugar?', hintRu: 'Позиция слова «достаточно».', options: ['too', 'enough', 'very', 'much'], correct: 1, speakText: "This coffee isn't sweet enough.", explanation: 'Enough ставится ПОСЛЕ прилагательного (sweet enough).' },
+      { id: 'gs11', level: 'A2+', module: 'grammar-structures', category: 'Grammar', topic: 'Passive Voice (Present)', prompt: 'These smartphones ___ in South Korea.', hintRu: 'Пассивный залог.', options: ['make', 'are made', 'made', 'is making'], correct: 1, speakText: 'These smartphones are made in South Korea.', explanation: 'Present Simple Passive: am/is/are + V3 (are made).' },
+      { id: 'gs12', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Some / Any', prompt: 'Is there ___ milk left in the fridge?', hintRu: 'Вопрос о количестве.', options: ['some', 'any', 'a', 'many'], correct: 1, speakText: 'Is there any milk left in the fridge?', explanation: 'В вопросах и отрицаниях обычно используется any.' },
+      { id: 'gs13', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Possessive Pronouns', prompt: 'Excuse me, is this umbrella ___?', hintRu: 'Абсолютная форма (ваш).', options: ['your', 'yours', 'you', "your's"], correct: 1, speakText: 'Excuse me, is this umbrella yours?', explanation: 'Если после местоимения нет существительного, используется форма yours (mine, hers, ours).' },
+      { id: 'gs14', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Adverbs vs. Adjectives', prompt: 'Please drive ___. The road is icy.', hintRu: 'Наречие образа действия.', options: ['careful', 'carefully', 'careless', 'more careful'], correct: 1, speakText: 'Please drive carefully. The road is icy.', explanation: 'Глагол (drive) описывается наречием на -ly (carefully).' },
+      { id: 'gs15', level: 'A2+', module: 'grammar-structures', category: 'Grammar', topic: 'Infinitive of Purpose', prompt: 'I went to the supermarket ___ some fresh fruit.', hintRu: 'Цель действия (чтобы купить).', options: ['for buy', 'to buy', 'buying', 'buy'], correct: 1, speakText: 'I went to the supermarket to buy some fresh fruit.', explanation: 'Для выражения цели в английском используется to + инфинитив.' },
+      { id: 'gs16', level: 'A2 Base', module: 'grammar-structures', category: 'Grammar', topic: 'Prepositions of Place', prompt: 'My office is ___ the third floor.', hintRu: 'Этаж здания.', options: ['in', 'at', 'on', 'to'], correct: 2, speakText: 'My office is on the third floor.', explanation: 'С этажами (the first/second/third floor) используется предлог on.' },
+
+      // --- VOCABULARY ---
+      { id: 'v1', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Travel & Transport', prompt: 'Please go to ___ 12. Your flight is ready for boarding.', hintRu: 'Выход на посадку.', options: ['platform', 'gate', 'station', 'ticket'], correct: 1, speakText: 'Please go to gate 12. Your flight is ready for boarding.', explanation: 'Gate — выход на посадку в аэропорту. Platform — платформа для поездов.' },
+      { id: 'v2', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Shopping & Money', prompt: 'Can I pay by card, or do you only accept ___?', hintRu: 'Наличные.', options: ['receipt', 'change', 'cash', 'price'], correct: 2, speakText: 'Can I pay by card, or do you only accept cash?', explanation: 'Cash — наличные. Receipt — чек, change — сдача.' },
+      { id: 'v3', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Health & Body', prompt: 'I have a terrible ___. I need to see a dentist.', hintRu: 'Зубная боль.', options: ['headache', 'stomachache', 'toothache', 'sore throat'], correct: 2, speakText: 'I have a terrible toothache. I need to see a dentist.', explanation: 'Toothache — зубная боль.' },
+      { id: 'v4', level: 'A2+', module: 'vocabulary', category: 'Vocabulary', topic: 'Phrasal Verbs', prompt: 'Could you ___ the TV? I can’t hear the news clearly.', hintRu: 'Сделать громче.', options: ['turn up', 'turn off', 'put on', 'take off'], correct: 0, speakText: "Could you turn up the TV? I can't hear the news clearly.", explanation: 'Turn up — прибавить звук.' },
+      { id: 'v5', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Work & Jobs', prompt: 'Mark works as an ___. He designs bridges and roads.', hintRu: 'Инженер.', options: ['chef', 'nurse', 'engineer', 'journalist'], correct: 2, speakText: 'Mark works as an engineer. He designs bridges and roads.', explanation: 'Engineer — инженер.' },
+      { id: 'v6', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Weather', prompt: 'Drive carefully! It’s very ___ today, so you can’t see far ahead.', hintRu: 'Туманно.', options: ['sunny', 'foggy', 'windy', 'dry'], correct: 1, speakText: "Drive carefully! It's very foggy today.", explanation: 'Foggy — туманный (плохая видимость).' },
+      { id: 'v7', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Feelings', prompt: 'I was really ___ when I passed my driving test on the first try!', hintRu: 'Радостный, в восторге.', options: ['bored', 'excited', 'worried', 'tired'], correct: 1, speakText: 'I was really excited when I passed my driving test!', explanation: 'Excited — радостно взволнованный.' },
+      { id: 'v8', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Collocations (make/do)', prompt: 'Don’t worry if you ___ a mistake. Everyone does when learning a language.', hintRu: 'Сделать ошибку.', options: ['do', 'make', 'take', 'have'], correct: 1, speakText: "Don't worry if you make a mistake.", explanation: 'Устойчивое выражение: to make a mistake.' },
+      { id: 'v9', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'House & Home', prompt: 'Please put the milk back in the ___ so it stays cold.', hintRu: 'Холодильник.', options: ['cupboard', 'fridge', 'oven', 'sink'], correct: 1, speakText: 'Please put the milk back in the fridge.', explanation: 'Fridge — холодильник.' },
+      { id: 'v10', level: 'A2+', module: 'vocabulary', category: 'Vocabulary', topic: 'Borrow vs. Lend', prompt: 'Can I ___ your umbrella? I’ll give it back tomorrow.', hintRu: 'Взять взаймы.', options: ['lend', 'borrow', 'give', 'rent'], correct: 1, speakText: "Can I borrow your umbrella? I'll give it back tomorrow.", explanation: 'Borrow = взять у кого-то; lend = дать кому-то.' },
+      { id: 'v11', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Phrasal Verbs', prompt: 'The train leaves in five minutes, so we need to ___.', hintRu: 'Поторопиться.', options: ['hurry up', 'slow down', 'wake up', 'look for'], correct: 0, speakText: 'The train leaves in five minutes, so we need to hurry up.', explanation: 'Hurry up — поспешить.' },
+      { id: 'v12', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Clothes', prompt: 'It’s cold outside. Don’t forget to ___ your warm coat.', hintRu: 'Надеть.', options: ['put on', 'take off', 'try on', 'look after'], correct: 0, speakText: "Don't forget to put on your warm coat.", explanation: 'Put on — надеть одежду; take off — снять.' },
+      { id: 'v13', level: 'A2+', module: 'vocabulary', category: 'Vocabulary', topic: 'Work & Office', prompt: 'We have a strict ___ for this project: Friday at 5 p.m.', hintRu: 'Крайний срок.', options: ['salary', 'deadline', 'break', 'meeting'], correct: 1, speakText: 'We have a strict deadline for this project.', explanation: 'Deadline — крайний срок сдачи работы.' },
+      { id: 'v14', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'Food & Cooking', prompt: 'This soup needs a little more ___. It tastes too plain.', hintRu: 'Соль.', options: ['sugar', 'salt', 'ice', 'jam'], correct: 1, speakText: 'This soup needs a little more salt.', explanation: 'Salt — соль.' },
+      { id: 'v15', level: 'A2+', module: 'vocabulary', category: 'Vocabulary', topic: 'Personality', prompt: 'Tim is very ___. He always helps people and says "please".', hintRu: 'Вежливый.', options: ['rude', 'polite', 'lazy', 'noisy'], correct: 1, speakText: 'Tim is very polite.', explanation: 'Polite — вежливый.' },
+      { id: 'v16', level: 'A2 Base', module: 'vocabulary', category: 'Vocabulary', topic: 'City & Directions', prompt: 'You can buy medicine at the ___ across the street.', hintRu: 'Аптека.', options: ['bakery', 'pharmacy', 'library', 'post office'], correct: 1, speakText: 'You can buy medicine at the pharmacy across the street.', explanation: 'Pharmacy (или chemist’s) — аптека.' },
+
+      // --- READING & LISTENING ---
+      { id: 'rl1', level: 'A2 Base', module: 'reading-listening', category: 'Reading', topic: 'Public Notice', context: 'NOTICE: City Library\nFrom Monday 14th, the library will open at 9:30 a.m. instead of 9:00 a.m. On Saturdays, we close at 4:00 p.m. Please return all books via the outside drop-box when the building is closed.', prompt: 'What has changed at the City Library?', hintRu: 'Прочитайте объявление.', options: ['It is now closed on Saturdays.', 'It opens half an hour later on weekdays.', 'You cannot return books when it is closed.', 'It now opens at 9:00 a.m.'], correct: 1, speakText: 'From Monday 14th, the library will open at 9:30 a.m. instead of 9:00 a.m.', explanation: 'Библиотека теперь открывается в 9:30 вместо 9:00 (на полчаса позже).' },
+      { id: 'rl2', level: 'A2 Base', module: 'reading-listening', category: 'Reading', topic: 'Email Message', context: 'Hi Timur,\nThanks for inviting me to your birthday dinner on Friday. I’d love to come, but I have a meeting until 7:00 p.m., so I might be 20 minutes late. Don’t wait for me to order! Shall I bring a dessert?\nBest,\nAnna', prompt: 'Why is Anna writing to Timur?', hintRu: 'Главная цель письма.', options: ['To cancel the dinner on Friday', 'To ask Timur to change the meeting time', 'To say she will arrive a bit late', 'To ask what time the dinner starts'], correct: 2, speakText: 'I have a meeting until 7:00 p.m., so I might be 20 minutes late.', explanation: 'Анна предупреждает, что может опоздать на 20 минут из-за встречи.' },
+      { id: 'rl3', level: 'A2+', module: 'reading-listening', category: 'Reading', topic: 'Short Article', context: 'Cycling in the city is becoming more popular every year. Last summer, the council built 15 kilometres of new bike lanes. Many office workers say cycling saves them money on fuel and helps them stay fit, even though the weather is sometimes rainy.', prompt: 'According to the text, why do office workers like cycling?', hintRu: 'Найдите причину в тексте.', options: ['Because the weather is always sunny', 'It is cheaper and good for their health', 'Because cars are banned in the city', 'Because bike lanes are 50 km long'], correct: 1, speakText: 'Many office workers say cycling saves them money on fuel and helps them stay fit.', explanation: 'В тексте: экономия на топливе (saves money) и поддержание формы (stay fit).' },
+      { id: 'rl4', level: 'A2 Base', module: 'reading-listening', category: 'Listening', topic: 'Directions', audioText: 'Excuse me, how do I get to the Central Museum? Go straight ahead for two blocks, then turn left at the traffic lights. It is opposite the park.', prompt: 'Where is the Central Museum located?', hintRu: 'Прослушайте диалог.', options: ['Next to the train station', 'Two blocks to the right', 'Across from the park', 'Behind the traffic lights'], correct: 2, explanation: 'Opposite the park означает «напротив парка» (across from the park).' },
+      { id: 'rl5', level: 'A2 Base', module: 'reading-listening', category: 'Listening', topic: 'At a Café', audioText: 'Waiter: Are you ready to order? Customer: Yes, I would like the grilled chicken with salad, please. Waiter: Anything to drink? Customer: Just a bottle of still water, no ice.', prompt: 'What does the customer order to drink?', hintRu: 'Прослушайте заказ.', options: ['Sparkling water with ice', 'Still water without ice', 'Orange juice', 'Coffee with milk'], correct: 1, explanation: 'Клиент просит негазированную воду без льда (still water, no ice).' },
+      { id: 'rl6', level: 'A2+', module: 'reading-listening', category: 'Listening', topic: 'Train Station', audioText: 'Attention passengers. The 10:45 train to Astana has been delayed by 25 minutes due to bad weather. It will now depart from platform 4.', prompt: 'What happened to the 10:45 train?', hintRu: 'Прослушайте объявление.', options: ['It was cancelled.', 'It will leave 25 minutes later.', 'It arrived early at platform 4.', 'It is leaving on time.'], correct: 1, explanation: 'Delayed by 25 minutes = отправляется на 25 минут позже.' },
+      { id: 'rl7', level: 'A2+', module: 'reading-listening', category: 'Reading', topic: 'Store Offer', context: 'SUMMER SALE!\nBuy any two T-shirts and get the third one half price. Offer valid until Sunday. Sale items cannot be exchanged, but you can get a refund within 7 days with a receipt.', prompt: 'Which statement is true about the sale?', hintRu: 'Условия акции.', options: ['The third T-shirt is completely free.', 'You can exchange sale items anytime.', 'You need a receipt to get your money back.', 'The sale ends on Monday.'], correct: 2, speakText: 'You can get a refund within 7 days with a receipt.', explanation: 'Возврат денег возможен в течение 7 дней при наличии чека (with a receipt).' },
+      { id: 'rl8', level: 'A2 Base', module: 'reading-listening', category: 'Listening', topic: 'Weekend Plans', audioText: 'Hey, are you free on Saturday? I want to go hiking in the mountains. Sorry, I have to help my brother move into his new flat, but I am free on Sunday!', prompt: 'Why can’t the second speaker go hiking on Saturday?', hintRu: 'Прослушайте разговор.', options: ['They have to work at the office.', 'They are going to the mountains alone.', 'They need to help their brother move.', 'They are sick.'], correct: 2, explanation: 'Собеседник помогает брату с переездом (help my brother move).' },
+      { id: 'rl9', level: 'A2 Base', module: 'reading-listening', category: 'Reading', topic: 'Hotel Review', context: 'We stayed at the Green Park Hotel for three nights. The room was clean and the staff were very friendly. However, the Wi-Fi was quite slow in the evening, and breakfast started a bit late at 8:30.', prompt: 'What did the guest dislike about the hotel?', hintRu: 'Найдите минус в отзыве.', options: ['The room was dirty.', 'The staff were rude.', 'The internet connection was slow.', 'The hotel was too far from the park.'], correct: 2, speakText: 'The Wi-Fi was quite slow in the evening.', explanation: 'В отзыве отмечен медленный Wi-Fi (the Wi-Fi was quite slow).' },
+      { id: 'rl10', level: 'A2+', module: 'reading-listening', category: 'Listening', topic: 'Doctor Appointment', audioText: 'Receptionist: Good morning, City Clinic. Caller: Hello, I would like to book an appointment with Dr. Kim for tomorrow morning. Receptionist: Dr. Kim is free at 10:15. Does that work for you? Caller: Yes, 10:15 is perfect.', prompt: 'What time is the appointment?', hintRu: 'Время записи.', options: ['At 9:15 a.m.', 'At 10:15 a.m.', 'At 10:45 a.m.', 'In the afternoon'], correct: 1, explanation: 'Врач свободен в 10:15 утра (at 10:15).' }
+    ];
+
+    const WRITING_DATA = [
+      { level: 'A2 Base', topic: 'Past Simple', prompt: 'Напишите предложение о том, что вы делали вчера (используйте yesterday или last и глагол в прошедшем времени).', hint: 'Например: Yesterday I visited my friends.', keywords: ['yesterday', 'last', 'ago', 'watched', 'went', 'visited', 'played', 'worked', 'cooked', 'read', 'saw', 'had', 'bought'], model: 'Yesterday I watched an interesting film at home.' },
+      { level: 'A2 Base', topic: 'Future: going to', prompt: 'Напишите о своих планах на выходные с конструкцией going to.', hint: 'Не забудьте глагол to be (am/is/are) перед going to.', keywords: ['going to'], model: 'I am going to visit my parents this weekend.' },
+      { level: 'A2 Base', topic: 'Advice: should', prompt: 'Дайте совет другу, который устал, используя глагол should или shouldn’t.', hint: 'После should частица to не нужна.', keywords: ['should', "shouldn't", 'should not'], model: 'You should get some rest and go to bed early.' },
+      { level: 'A2 Base', topic: 'Present Simple (Routine)', prompt: 'Напишите, во сколько вы обычно просыпаетесь или завтракаете (используйте usually и предлог at).', hint: 'Например: I usually wake up at 7 a.m.', keywords: ['usually', 'always', 'often', 'every', 'at '], model: 'I usually wake up at 7:30 in the morning.' },
+      { level: 'A2+', topic: 'Present Perfect', prompt: 'Напишите о месте, где вы побывали (или ещё не были), используя have/has + V3.', hint: 'Можно использовать ever, never, already или yet.', keywords: ['have ', 'has ', "'ve ", "'s "], model: 'I have never been to Paris, but I want to go there.' },
+      { level: 'A2+', topic: 'First Conditional', prompt: 'Напишите условное предложение о завтрашней погоде: «Если будет..., я...» (If + Present Simple, ... will ...).', hint: 'Используйте if и will.', keywords: ['if ', 'will ', "'ll "], model: 'If it is sunny tomorrow, I will go for a walk in the park.' },
+      { level: 'A2 Base', topic: 'Comparatives', prompt: 'Сравните два города, фильма или вида транспорта (используйте прилагательное с -er или more + than).', hint: 'Например: Almaty is bigger than...', keywords: ['than'], model: 'Traveling by train is more comfortable than traveling by bus.' },
+      { level: 'A2 Base', topic: 'Modals (have to)', prompt: 'Напишите о том, что вам нужно сделать на этой неделе, используя have to.', hint: 'Например: I have to finish my work.', keywords: ['have to', 'has to'], model: 'I have to finish an important report before Friday.' },
+      { level: 'A2+', topic: 'Past Continuous', prompt: 'Опишите два действия в прошлом: одно длилось (was/were + -ing), а другое произошло (when ...).', hint: 'Используйте was/were и when/while.', keywords: ['was ', 'were ', 'when ', 'while '], model: 'I was cooking dinner when my friend called me.' },
+      { level: 'A2 Base', topic: 'Polite Request', prompt: 'Вежливо попросите официанта или прохожего о чём-либо, начиная с Could you или Can I.', hint: 'Не забудьте please и знак вопроса.', keywords: ['could you', 'can i', 'could i', 'would like'], model: 'Could you tell me how to get to the nearest metro station, please?' }
+    ];
+
+    const SPEAKING_DATA = [
+      { topic: 'Travel & Airport', phrase: 'Excuse me, where is gate twelve?', ru: 'Извините, где находится выход на посадку номер 12?' },
+      { topic: 'At a Café', phrase: 'I would like a cup of coffee and a sandwich, please.', ru: 'Я бы хотел чашку кофе и сэндвич, пожалуйста.' },
+      { topic: 'Directions', phrase: 'Go straight ahead and turn left at the traffic lights.', ru: 'Идите прямо и поверните налево на светофоре.' },
+      { topic: 'Shopping', phrase: 'How much does this jacket cost?', ru: 'Сколько стоит эта куртка?' },
+      { topic: 'Present Perfect', phrase: 'Have you ever been to London?', ru: 'Вы когда-нибудь были в Лондоне?' },
+      { topic: 'Making Plans', phrase: 'What are you going to do this weekend?', ru: 'Что ты собираешься делать на этих выходных?' },
+      { topic: 'Past Simple', phrase: 'Yesterday I met my old friend at the park.', ru: 'Вчера я встретил своего старого друга в парке.' },
+      { topic: 'Health', phrase: 'I have a terrible headache and need some rest.', ru: 'У меня ужасно болит голова, и мне нужно немного отдохнуть.' },
+      { topic: 'Work & Office', phrase: 'I am having a meeting with my colleague at three.', ru: 'У меня встреча с коллегой в три часа.' },
+      { topic: 'Polite Help', phrase: 'Could you speak a bit more slowly, please?', ru: 'Не могли бы вы говорить немного медленнее, пожалуйста?' },
+      { topic: 'Weather', phrase: 'It looks like it is going to rain soon.', ru: 'Похоже, скоро пойдёт дождь.' },
+      { topic: 'First Conditional', phrase: 'If the weather is nice, we will go for a walk.', ru: 'Если погода будет хорошей, мы пойдём гулять.' }
+    ];
+
+    const WORD_ORDER_DATA = [
+      { topic: 'Past Simple Question', ru: 'Во сколько ты вчера лёг спать?', words: ['What', 'time', 'did', 'you', 'go', 'to', 'bed', 'yesterday?'], exp: 'Порядок в вопросе Past Simple: Вопросительное слово + did + подлежащее + V1.' },
+      { topic: 'Present Perfect', ru: 'Ты когда-нибудь был в Японии?', words: ['Have', 'you', 'ever', 'been', 'to', 'Japan?'], exp: 'Ever ставится между подлежащим и третьей формой глагола (been).' },
+      { topic: 'Adverbs of Frequency', ru: 'Она обычно пьёт кофе по утрам.', words: ['She', 'usually', 'drinks', 'coffee', 'in', 'the', 'morning.'], exp: 'Наречие частоты (usually, always, often) ставится перед основным глаголом.' },
+      { topic: 'First Conditional', ru: 'Если пойдёт дождь, мы останемся дома.', words: ['If', 'it', 'rains,', 'we', 'will', 'stay', 'at', 'home.'], exp: 'После if используется Present Simple (rains), а во второй части — will + глагол.' },
+      { topic: 'Be going to', ru: 'Мы собираемся купить новую машину.', words: ['We', 'are', 'going', 'to', 'buy', 'a', 'new', 'car.'], exp: 'Конструкция намерения: am/is/are + going to + инфинитив.' },
+      { topic: 'Comparatives', ru: 'Этот фильм намного интереснее, чем книга.', words: ['This', 'film', 'is', 'more', 'interesting', 'than', 'the', 'book.'], exp: 'Многосложные прилагательные сравниваются через more ... than.' },
+      { topic: 'Modal Verbs', ru: 'Тебе не обязательно вставать рано завтра.', words: ['You', "don't", 'have', 'to', 'get', 'up', 'early', 'tomorrow.'], exp: "Don't have to выражает отсутствие необходимости." },
+      { topic: 'Too / Enough', ru: 'Эта куртка недостаточно тёплая для зимы.', words: ['This', 'jacket', "isn't", 'warm', 'enough', 'for', 'winter.'], exp: 'Enough всегда ставится ПОСЛЕ прилагательного (warm enough).' },
+      { topic: 'Past Continuous', ru: 'Они смотрели фильм, когда я пришёл.', words: ['They', 'were', 'watching', 'a', 'film', 'when', 'I', 'arrived.'], exp: 'Длительное действие (were watching) прерывается коротким (arrived).' },
+      { topic: 'Polite Request', ru: 'Не могли бы вы говорить немного медленнее?', words: ['Could', 'you', 'speak', 'a', 'bit', 'more', 'slowly?'], exp: 'Вежливая просьба начинается с Could you + V1.' },
+      { topic: 'Used to', ru: 'Раньше я жил в маленьком городе.', words: ['I', 'used', 'to', 'live', 'in', 'a', 'small', 'town.'], exp: 'Used to + V1 описывает прошлое состояние или привычку.' },
+      { topic: 'There is / There are', ru: 'Рядом со станцией есть хорошая аптека.', words: ['There', 'is', 'a', 'good', 'pharmacy', 'near', 'the', 'station.'], exp: 'Конструкция There is используется, чтобы сказать, что что-то где-то находится.' }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { id: 'fc1', topic: 'Путешествия', word: 'boarding pass', phonetic: '/ˈbɔːdɪŋ pɑːs/', ru: 'посадочный талон', ex: 'Please show your passport and boarding pass at the gate.' },
+      { id: 'fc2', topic: 'Путешествия', word: 'luggage', phonetic: '/ˈlʌɡɪdʒ/', ru: 'багаж (неисчисл.)', ex: 'How much luggage are you taking on the trip?' },
+      { id: 'fc3', topic: 'Путешествия', word: 'delayed', phonetic: '/dɪˈleɪd/', ru: 'задержанный (рейс)', ex: 'Our flight was delayed by two hours due to snow.' },
+      { id: 'fc4', topic: 'Путешествия', word: 'sightseeing', phonetic: '/ˈsaɪtsiːɪŋ/', ru: 'осмотр достопримечательностей', ex: 'We spent the whole afternoon sightseeing in Rome.' },
+      { id: 'fc5', topic: 'Путешествия', word: 'currency', phonetic: '/ˈkʌrənsi/', ru: 'валюта', ex: 'You can exchange currency at the airport.' },
+      { id: 'fc6', topic: 'Путешествия', word: 'departure', phonetic: '/dɪˈpɑːtʃə/', ru: 'отправление, вылет', ex: 'Check the departure board for your flight.' },
+      { id: 'fc7', topic: 'Путешествия', word: 'arrival', phonetic: '/əˈraɪvl/', ru: 'прибытие, прилёт', ex: 'The arrival time is 6:40 p.m.' },
+      { id: 'fc8', topic: 'Путешествия', word: 'platform', phonetic: '/ˈplætfɔːm/', ru: 'платформа (на вокзале)', ex: 'The train leaves from platform 3.' },
+      { id: 'fc9', topic: 'Работа', word: 'colleague', phonetic: '/ˈkɒliːɡ/', ru: 'коллега', ex: 'I am having lunch with a colleague today.' },
+      { id: 'fc10', topic: 'Работа', word: 'deadline', phonetic: '/ˈdedlaɪn/', ru: 'крайний срок', ex: 'We have to finish this project before the Friday deadline.' },
+      { id: 'fc11', topic: 'Работа', word: 'salary', phonetic: '/ˈsæləri/', ru: 'зарплата (оклад)', ex: 'The job offers a good salary and paid holiday.' },
+      { id: 'fc12', topic: 'Работа', word: 'schedule', phonetic: '/ˈʃedjuːl/', ru: 'расписание, график', ex: 'Let me check my schedule for next week.' },
+      { id: 'fc13', topic: 'Работа', word: 'experience', phonetic: '/ɪkˈspɪəriəns/', ru: 'опыт', ex: 'Do you have any previous experience in sales?' },
+      { id: 'fc14', topic: 'Работа', word: 'manager', phonetic: '/ˈmænɪdʒə/', ru: 'руководитель, менеджер', ex: 'Please speak to the manager about your request.' },
+      { id: 'fc15', topic: 'Работа', word: 'interview', phonetic: '/ˈɪntəvjuː/', ru: 'собеседование', ex: 'She has a job interview tomorrow morning.' },
+      { id: 'fc16', topic: 'Работа', word: 'contract', phonetic: '/ˈkɒntrækt/', ru: 'договор, контракт', ex: 'Read the contract carefully before signing it.' },
+      { id: 'fc17', topic: 'Здоровье', word: 'appointment', phonetic: '/əˈpɔɪntmənt/', ru: 'запись к врачу', ex: 'I have a dental appointment at 3 p.m.' },
+      { id: 'fc18', topic: 'Здоровье', word: 'prescription', phonetic: '/prɪˈskrɪpʃn/', ru: 'рецепт врача', ex: 'The doctor gave me a prescription for medicine.' },
+      { id: 'fc19', topic: 'Здоровье', word: 'fever', phonetic: '/ˈfiːvə/', ru: 'жар, температура', ex: 'Stay in bed if you have a fever.' },
+      { id: 'fc20', topic: 'Здоровье', word: 'exhausted', phonetic: '/ɪɡˈzɔːstɪd/', ru: 'измотанный', ex: 'After running 10 kilometres, I felt exhausted.' },
+      { id: 'fc21', topic: 'Здоровье', word: 'pharmacy', phonetic: '/ˈfɑːməsi/', ru: 'аптека', ex: 'There is a pharmacy near the bus stop.' },
+      { id: 'fc22', topic: 'Здоровье', word: 'healthy', phonetic: '/ˈhelθi/', ru: 'здоровый, полезный', ex: 'Eating vegetables is good for a healthy lifestyle.' },
+      { id: 'fc23', topic: 'Здоровье', word: 'cough', phonetic: '/kɒf/', ru: 'кашель', ex: 'Take this syrup for your cough.' },
+      { id: 'fc24', topic: 'Здоровье', word: 'pain', phonetic: '/peɪn/', ru: 'боль', ex: 'I have a sharp pain in my back.' },
+      { id: 'fc25', topic: 'Повседневное', word: 'receipt', phonetic: '/rɪˈsiːt/', ru: 'чек (об оплате)', ex: 'Keep the receipt in case you want to return the shoes.' },
+      { id: 'fc26', topic: 'Повседневное', word: 'discount', phonetic: '/ˈdɪskaʊnt/', ru: 'скидка', ex: 'Students get a 15% discount at this bookshop.' },
+      { id: 'fc27', topic: 'Повседневное', word: 'crowded', phonetic: '/ˈkraʊdɪd/', ru: 'переполненный, людный', ex: 'The metro is always crowded at 8 a.m.' },
+      { id: 'fc28', topic: 'Повседневное', word: 'convenient', phonetic: '/kənˈviːniənt/', ru: 'удобный', ex: 'Living near the office is very convenient.' },
+      { id: 'fc29', topic: 'Повседневное', word: 'borrow', phonetic: '/ˈbɒrəʊ/', ru: 'брать взаймы', ex: 'Can I borrow your pen for a second?' },
+      { id: 'fc30', topic: 'Повседневное', word: 'improve', phonetic: '/ɪmˈpruːv/', ru: 'улучшать', ex: 'Reading every day helps you improve your vocabulary.' },
+      { id: 'fc31', topic: 'Повседневное', word: 'neighbourhood', phonetic: '/ˈneɪbəhʊd/', ru: 'район, окрестности', ex: 'Our neighbourhood is very quiet and safe.' },
+      { id: 'fc32', topic: 'Повседневное', word: 'furniture', phonetic: '/ˈfɜːnɪtʃə/', ru: 'мебель (неисчисл.)', ex: 'We bought some new furniture for the living room.' },
+      { id: 'fc33', topic: 'Повседневное', word: 'polite', phonetic: '/pəˈlaɪt/', ru: 'вежливый', ex: 'The waiter was very polite and helpful.' },
+      { id: 'fc34', topic: 'Повседневное', word: 'refund', phonetic: '/ˈriːfʌnd/', ru: 'возврат денег', ex: 'Can I get a refund for this broken item?' },
+      { id: 'fc35', topic: 'Повседневное', word: 'delivery', phonetic: '/dɪˈlɪvəri/', ru: 'доставка', ex: 'Free delivery is available for orders over $50.' },
+      { id: 'fc36', topic: 'Повседневное', word: 'invite', phonetic: '/ɪnˈvaɪt/', ru: 'приглашать', ex: 'We decided to invite all our neighbours to the party.' },
+      { id: 'fc37', topic: 'Повседневное', word: 'remember', phonetic: '/rɪˈmembə/', ru: 'помнить', ex: 'Did you remember to lock the door?' },
+      { id: 'fc38', topic: 'Повседневное', word: 'forget', phonetic: '/fəˈɡet/', ru: 'забывать', ex: "Don't forget to bring your umbrella." },
+      { id: 'fc39', topic: 'Повседневное', word: 'decide', phonetic: '/dɪˈsaɪd/', ru: 'решать', ex: 'Have you decided where to go on holiday?' },
+      { id: 'fc40', topic: 'Повседневное', word: 'explain', phonetic: '/ɪkˈspleɪn/', ru: 'объяснять', ex: 'Could you explain this grammar rule again?' }
+    ];
+
+    const IRREGULAR_VERBS = [
+      { v1: 'buy', v2: 'bought', v3: 'bought', ru: 'покупать' },
+      { v1: 'go', v2: 'went', v3: 'gone', ru: 'идти, ехать' },
+      { v1: 'see', v2: 'saw', v3: 'seen', ru: 'видеть' },
+      { v1: 'take', v2: 'took', v3: 'taken', ru: 'брать' },
+      { v1: 'make', v2: 'made', v3: 'made', ru: 'делать, создавать' },
+      { v1: 'write', v2: 'wrote', v3: 'written', ru: 'писать' },
+      { v1: 'speak', v2: 'spoke', v3: 'spoken', ru: 'говорить' },
+      { v1: 'eat', v2: 'ate', v3: 'eaten', ru: 'есть' },
+      { v1: 'drink', v2: 'drank', v3: 'drunk', ru: 'пить' },
+      { v1: 'come', v2: 'came', v3: 'come', ru: 'приходить' },
+      { v1: 'give', v2: 'gave', v3: 'given', ru: 'давать' },
+      { v1: 'find', v2: 'found', v3: 'found', ru: 'находить' },
+      { v1: 'know', v2: 'knew', v3: 'known', ru: 'знать' },
+      { v1: 'think', v2: 'thought', v3: 'thought', ru: 'думать' },
+      { v1: 'feel', v2: 'felt', v3: 'felt', ru: 'чувствовать' },
+      { v1: 'leave', v2: 'left', v3: 'left', ru: 'уезжать, оставлять' },
+      { v1: 'meet', v2: 'met', v3: 'met', ru: 'встречать' },
+      { v1: 'read', v2: 'read', v3: 'read', ru: 'читать' },
+      { v1: 'run', v2: 'ran', v3: 'run', ru: 'бежать' },
+      { v1: 'sleep', v2: 'slept', v3: 'slept', ru: 'спать' },
+      { v1: 'begin', v2: 'began', v3: 'begun', ru: 'начинать' },
+      { v1: 'bring', v2: 'brought', v3: 'brought', ru: 'приносить' },
+      { v1: 'choose', v2: 'chose', v3: 'chosen', ru: 'выбирать' },
+      { v1: 'forget', v2: 'forgot', v3: 'forgotten', ru: 'забывать' },
+      { v1: 'send', v2: 'sent', v3: 'sent', ru: 'отправлять' }
+    ];
+
+    const RULES_DATA = [
+      { title: 'Past Simple vs. Past Continuous', tag: 'Времена', summary: 'Past Simple — завершённое действие в прошлом (V2 / did). Past Continuous — процесс в конкретный момент прошлого (was/were + V-ing).', example: 'I was cooking dinner (процесс) when the phone rang (короткое действие).', tip: 'После didn’t всегда идёт начальная форма глагола (didn’t go, а не didn’t went).' },
+      { title: 'Present Perfect (have/has + V3)', tag: 'Времена', summary: 'Опыт в жизни без точного времени (ever, never) или действие, связанное с настоящим (already, yet, just, since, for).', example: 'Have you ever been to Paris? — Yes, I have already visited it.', tip: 'Если в предложении есть точное время в прошлом (yesterday, in 2020, last week), используйте Past Simple!' },
+      { title: 'Will vs. Be going to', tag: 'Будущее', summary: 'Will — спонтанное решение, обещание или мнение. Be going to — заранее продуманный план или очевидный прогноз.', example: "Look at the clouds, it's going to rain. / Wait, I'll help you!", tip: 'Для встреч с точным временем и датой (запись к врачу, билет) чаще используется Present Continuous.' },
+      { title: 'Mustn’t vs. Don’t have to', tag: 'Модальные', summary: 'Mustn’t — строгий запрет («нельзя»). Don’t have to — нет необходимости («не обязательно»).', example: "You mustn't smoke here. / You don't have to wear a tie, it's casual.", tip: 'В прошедшем времени вместо must используется had to.' },
+      { title: 'Степени сравнения прилагательных', tag: 'Прилагательные', summary: 'Короткие слова: -er / the -est (cheaper, the cheapest). Длинные: more / the most (more expensive, the most expensive).', example: 'This phone is better than my old one, and it is the fastest model.', tip: 'Запомните исключения: good – better – the best; bad – worse – the worst; far – further – the furthest.' },
+      { title: 'First Conditional (Реальное условие)', tag: 'Условия', summary: 'Описывает реальную ситуацию в будущем: If + Present Simple, ... will + V.', example: 'If the weather is nice, we will go for a walk.', tip: 'Никогда не ставьте will сразу после if в условии (неправильно: If it will rain).' },
+      { title: 'Предлоги времени (in / on / at)', tag: 'Предлоги', summary: 'AT — точное время (at 5 p.m., at night, at the weekend). ON — дни и даты (on Monday, on 15 May). IN — месяцы, годы, сезоны (in July, in 2026).', example: 'The meeting is on Friday morning at 10:00.', tip: 'Если перед днём недели есть слово morning/evening, всё равно ставится ON (on Monday morning).' },
+      { title: 'Much / Many / A lot of', tag: 'Существительные', summary: 'Many — с исчисляемыми (many books). Much — с неисчисляемыми в вопросах и отрицаниях (much time). A lot of — универсально в утверждениях.', example: "How much sugar do you need? — I don't have many apples.", tip: 'Деньги (money), время (time), информация (information) и советы (advice) в английском неисчисляемые!' }
+    ];
+
+    // ==========================================
+    // STATE MANAGEMENT
+    // ==========================================
+    const STORAGE_KEY = 'a2_english_platform_v3';
+    let QUESTIONS = [...BASE_QUESTIONS];
+    let analyticsChartInstance = null;
+
+    let state = {
+      view: 'dashboard',
+      theme: 'light',
+      mode: 'study',
+      levelFilter: 'all', // 'all' | 'A2 Base' | 'A2+'
+      accent: 'en-GB',    // 'en-GB' | 'en-US'
+      stats: {
+        answered: 0,
+        correct: 0,
+        bestScores: {},
+        mistakes: [],
+        streak: 0,
+        lastActiveDate: null,
+        dailyCompletedDate: null,
+        masteredFlashcards: [],
+        customQuestions: [],
+        topicStats: {},    // topic -> { total, correct }
+        categoryStats: {}  // category -> { total, correct }
+      },
+      quiz: {
+        activeModuleId: null, questions: [], index: 0, answers: [],
+        selectedOption: null, startTime: null, elapsedSec: 0, timerInterval: null
+      },
+      wo: { index: 0, selectedIndices: [], shuffledWords: [], checked: false },
+      fc: { topic: 'Все', queue: [], flipped: false },
+      irreg: { list: [], index: 0, score: 0, total: 0, checked: false },
+      wr: { index: 0, checked: false },
+      sp: { index: 0, isRecording: false }
+    };
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function getYesterdayStr() {
+      const d = new Date(Date.now() - 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', state.theme !== 'dark');
+        moon.classList.toggle('hidden', state.theme === 'dark');
+      }
+      if (state.view === 'analytics') renderAnalytics();
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('a2_english_platform_v2') || localStorage.getItem('a2_english_platform_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.theme) applyTheme(parsed.theme);
+          if (parsed && parsed.mode) state.mode = parsed.mode === 'exam' ? 'exam' : 'study';
+          if (parsed && parsed.accent) state.accent = parsed.accent === 'en-US' ? 'en-US' : 'en-GB';
+          if (parsed && parsed.levelFilter) state.levelFilter = parsed.levelFilter;
+          if (parsed && parsed.stats) {
+            state.stats = {
+              answered: parsed.stats.answered || 0,
+              correct: parsed.stats.correct || 0,
+              bestScores: parsed.stats.bestScores || {},
+              mistakes: Array.isArray(parsed.stats.mistakes) ? parsed.stats.mistakes : [],
+              streak: parsed.stats.streak || 0,
+              lastActiveDate: parsed.stats.lastActiveDate || null,
+              dailyCompletedDate: parsed.stats.dailyCompletedDate || null,
+              masteredFlashcards: Array.isArray(parsed.stats.masteredFlashcards) ? parsed.stats.masteredFlashcards : [],
+              customQuestions: Array.isArray(parsed.stats.customQuestions) ? parsed.stats.customQuestions : [],
+              topicStats: parsed.stats.topicStats || {},
+              categoryStats: parsed.stats.categoryStats || {}
+            };
+          }
+        }
+      } catch (e) {}
+      QUESTIONS = [...BASE_QUESTIONS, ...state.stats.customQuestions];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          mode: state.mode,
+          accent: state.accent,
+          levelFilter: state.levelFilter,
+          stats: state.stats
+        }));
+      } catch (e) {}
+    }
+
+    function touchDailyStreak() {
+      const today = getTodayStr();
+      if (state.stats.lastActiveDate === today) return;
+      state.stats.streak = state.stats.lastActiveDate === getYesterdayStr() ? state.stats.streak + 1 : 1;
+      state.stats.lastActiveDate = today;
+      saveState();
+    }
+
+    function recordCategoryAndTopic(category, topic, isCorrect) {
+      if (!state.stats.categoryStats[category]) state.stats.categoryStats[category] = { total: 0, correct: 0 };
+      state.stats.categoryStats[category].total += 1;
+      if (isCorrect) state.stats.categoryStats[category].correct += 1;
+
+      if (topic) {
+        if (!state.stats.topicStats[topic]) state.stats.topicStats[topic] = { total: 0, correct: 0 };
+        state.stats.topicStats[topic].total += 1;
+        if (isCorrect) state.stats.topicStats[topic].correct += 1;
+      }
+    }
+
+    // ==========================================
+    // SPEECH SYNTHESIS (UK / US AUDIO)
+    // ==========================================
+    function speakEnglish(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается вашим браузером');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.accent;
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const targetVoice = voices.find(v => v.lang.startsWith(state.accent)) || voices.find(v => v.lang.startsWith('en'));
+      if (targetVoice) utter.voice = targetVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==========================================
+    // UI HELPERS & NAVIGATION
+    // ==========================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      ['dashboard', 'quiz', 'results', 'writing', 'speaking', 'analytics', 'word-order', 'flashcards', 'irregular', 'mistakes', 'rules'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.view === viewName;
+        btn.classList.toggle('bg-indigo-50', active);
+        btn.classList.toggle('dark:bg-indigo-950', active);
+        btn.classList.toggle('text-indigo-700', active);
+        btn.classList.toggle('dark:text-indigo-300', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+      });
+
+      if (viewName !== 'quiz') {
+        clearInterval(state.quiz.timerInterval);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'analytics') renderAnalytics();
+      if (viewName === 'mistakes') renderMistakes();
+      if (viewName === 'rules') renderRules();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // DASHBOARD RENDER
+    // ==========================================
+    function renderDashboard() {
+      document.getElementById('stat-streak').textContent = `${state.stats.streak} дн.`;
+      document.getElementById('stat-answered').textContent = state.stats.answered;
+      const acc = state.stats.answered > 0 ? Math.round((state.stats.correct / state.stats.answered) * 100) : 0;
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+
+      document.getElementById('badge-flashcards-mastered').textContent =
+        `${state.stats.masteredFlashcards.length}/${FLASHCARDS_DATA.length} выучено`;
+
+      const sprintDone = state.stats.dailyCompletedDate === getTodayStr();
+      document.getElementById('daily-sprint-status').textContent = sprintDone ? 'Пройден сегодня ✓' : '5 вопросов • 2 мин';
+      document.getElementById('btn-start-daily').textContent = sprintDone ? 'Ещё раз' : 'Начать спринт';
+
+      const badge = document.getElementById('nav-mistakes-badge');
+      if (state.stats.mistakes.length > 0) {
+        badge.textContent = state.stats.mistakes.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Mode buttons
+      const studyBtn = document.getElementById('mode-study-btn');
+      const examBtn = document.getElementById('mode-exam-btn');
+      const modeDesc = document.getElementById('mode-desc');
+      if (state.mode === 'study') {
+        studyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        modeDesc.textContent = 'Мгновенная проверка и разбор правила сразу после ответа.';
+      } else {
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+        studyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        modeDesc.textContent = 'Таймер включён. Подсказки и правильные ответы видны только в конце теста.';
+      }
+
+      // Level filter buttons
+      document.querySelectorAll('.level-filter-btn').forEach(btn => {
+        const active = btn.dataset.levelFilter === state.levelFilter;
+        btn.className = active
+          ? 'level-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          : 'level-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+
+      // Accent buttons
+      const ukBtn = document.getElementById('accent-uk-btn');
+      const usBtn = document.getElementById('accent-us-btn');
+      ukBtn.className = state.accent === 'en-GB'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent';
+      usBtn.className = state.accent === 'en-US'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent';
+
+      const grid = document.getElementById('modules-grid');
+      const colorMap = {
+        indigo: { bg: 'bg-indigo-50 dark:bg-indigo-950/60', text: 'text-indigo-600 dark:text-indigo-400', btn: 'text-indigo-600 dark:text-indigo-400' },
+        violet: { bg: 'bg-violet-50 dark:bg-violet-950/60', text: 'text-violet-600 dark:text-violet-400', btn: 'text-violet-600 dark:text-violet-400' },
+        emerald: { bg: 'bg-emerald-50 dark:bg-emerald-950/60', text: 'text-emerald-600 dark:text-emerald-400', btn: 'text-emerald-600 dark:text-emerald-400' },
+        amber: { bg: 'bg-amber-50 dark:bg-amber-950/60', text: 'text-amber-600 dark:text-amber-400', btn: 'text-amber-600 dark:text-amber-400' }
+      };
+
+      grid.innerHTML = MODULES.map(m => {
+        const filtered = QUESTIONS.filter(q => q.module === m.id && (state.levelFilter === 'all' || (q.level || 'A2 Base') === state.levelFilter));
+        const best = state.stats.bestScores[m.id];
+        const c = colorMap[m.color] || colorMap.indigo;
+        return `
+          <button data-start-module="${m.id}" class="module-card group text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-10 rounded-xl ${c.bg} ${c.text} flex items-center justify-center">
+                  <i data-lucide="${m.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${filtered.length} вопр.</span>
+                  ${best !== undefined ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">${best}%</span>` : ''}
+                </div>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white text-base">${m.title}</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${m.desc}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold ${c.btn}">
+              <span>Начать тренировку</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-start-module]').forEach(btn => {
+        btn.addEventListener('click', () => startQuiz(btn.dataset.startModule));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==========================================
+    // QUIZ ENGINE
+    // ==========================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(moduleId, topicOverride = null) {
+      const byLevel = q => state.levelFilter === 'all' || (q.level || 'A2 Base') === state.levelFilter;
+      let pool = [];
+      if (topicOverride) {
+        pool = shuffleArray(QUESTIONS.filter(q => q.topic === topicOverride));
+      } else if (moduleId === 'full-exam') {
+        pool = shuffleArray(QUESTIONS.filter(byLevel)).slice(0, 20);
+      } else if (moduleId === 'daily-sprint') {
+        pool = shuffleArray(QUESTIONS.filter(byLevel)).slice(0, 5);
+      } else if (moduleId === 'mistakes') {
+        pool = QUESTIONS.filter(q => state.stats.mistakes.includes(q.id));
+        if (pool.length === 0) {
+          showToast('Список ошибок пуст!');
+          return;
+        }
+      } else {
+        pool = shuffleArray(QUESTIONS.filter(q => q.module === moduleId && byLevel(q)));
+      }
+
+      if (pool.length === 0) {
+        showToast('Нет вопросов для выбранного фильтра сложности');
+        return;
+      }
+
+      state.quiz = {
+        activeModuleId: moduleId,
+        questions: pool,
+        index: 0,
+        answers: [],
+        selectedOption: null,
+        startTime: Date.now(),
+        elapsedSec: 0,
+        timerInterval: null
+      };
+
+      const timerWrap = document.getElementById('quiz-timer');
+      if (state.mode === 'exam') {
+        timerWrap.classList.remove('hidden');
+        state.quiz.timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+      } else {
+        timerWrap.classList.add('hidden');
+      }
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function updateTimer() {
+      const sec = Math.floor((Date.now() - state.quiz.startTime) / 1000);
+      state.quiz.elapsedSec = sec;
+      document.getElementById('quiz-timer-text').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function renderQuestion() {
+      const q = state.quiz.questions[state.quiz.index];
+      const total = state.quiz.questions.length;
+      state.quiz.selectedOption = null;
+
+      document.getElementById('quiz-progress-text').textContent = `${state.quiz.index + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quiz.index + 1) / total) * 100}%`;
+
+      document.getElementById('q-category-badge').textContent = q.category;
+      document.getElementById('q-level-badge').textContent = q.level || 'A2 Base';
+      document.getElementById('q-topic-label').textContent = q.topic;
+      document.getElementById('q-prompt').textContent = q.prompt;
+      document.getElementById('q-hint-ru').textContent = q.hintRu || '';
+
+      document.getElementById('btn-speak-question').classList.toggle('hidden', !(q.speakText || q.audioText));
+
+      const ctxBox = document.getElementById('q-context-box');
+      const audioCtrls = document.getElementById('q-audio-controls');
+      const ctxText = document.getElementById('q-context-text');
+      const toggleTranscriptBtn = document.getElementById('btn-toggle-transcript');
+
+      if (q.audioText) {
+        ctxBox.classList.remove('hidden');
+        audioCtrls.classList.remove('hidden');
+        ctxText.textContent = q.audioText;
+        ctxText.classList.add('hidden');
+        toggleTranscriptBtn.textContent = 'Показать текст';
+      } else if (q.context) {
+        ctxBox.classList.remove('hidden');
+        audioCtrls.classList.add('hidden');
+        ctxText.textContent = q.context;
+        ctxText.classList.remove('hidden');
+      } else {
+        ctxBox.classList.add('hidden');
+      }
+
+      const optionsWrap = document.getElementById('q-options');
+      optionsWrap.innerHTML = q.options.map((opt, idx) => `
+        <button data-opt-index="${idx}" class="option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-indigo-300 dark:hover:border-indigo-600 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 flex items-center gap-3.5 group">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs flex items-center justify-center shrink-0 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900 group-hover:text-indigo-700 dark:group-hover:text-indigo-300">${idx + 1}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">${opt}</span>
+        </button>
+      `).join('');
+
+      optionsWrap.querySelectorAll('[data-opt-index]').forEach(btn => {
+        btn.addEventListener('click', () => handleOptionSelect(Number(btn.dataset.optIndex)));
+      });
+
+      document.getElementById('q-feedback').classList.add('hidden');
+      document.getElementById('btn-next-question').classList.add('hidden');
+      document.getElementById('btn-next-label').textContent = state.quiz.index === total - 1 ? 'Завершить тест' : 'Следующий вопрос';
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleOptionSelect(selectedIdx) {
+      if (state.quiz.selectedOption !== null) return;
+      state.quiz.selectedOption = selectedIdx;
+
+      const q = state.quiz.questions[state.quiz.index];
+      const isCorrect = selectedIdx === q.correct;
+
+      state.quiz.answers.push({ qId: q.id, selected: selectedIdx, isCorrect });
+      state.stats.answered += 1;
+      if (isCorrect) {
+        state.stats.correct += 1;
+        state.stats.mistakes = state.stats.mistakes.filter(id => id !== q.id);
+      } else if (!state.stats.mistakes.includes(q.id)) {
+        state.stats.mistakes.push(q.id);
+      }
+      recordCategoryAndTopic(q.category, q.topic, isCorrect);
+      touchDailyStreak();
+      saveState();
+
+      const buttons = document.querySelectorAll('#q-options [data-opt-index]');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (state.mode === 'study') {
+          if (idx === q.correct) {
+            btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 flex items-center gap-3.5';
+            btn.querySelector('span:first-child').className = 'w-7 h-7 rounded-lg bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center shrink-0';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-rose-400 bg-rose-50 dark:bg-rose-950/50 flex items-center gap-3.5';
+            btn.querySelector('span:first-child').className = 'w-7 h-7 rounded-lg bg-rose-500 text-white font-semibold text-xs flex items-center justify-center shrink-0';
+          } else {
+            btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 opacity-60 flex items-center gap-3.5';
+          }
+        } else if (idx === selectedIdx) {
+          btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 flex items-center gap-3.5';
+          btn.querySelector('span:first-child').className = 'w-7 h-7 rounded-lg bg-indigo-600 text-white font-semibold text-xs flex items-center justify-center shrink-0';
+        }
+      });
+
+      if (state.mode === 'study') {
+        const fb = document.getElementById('q-feedback');
+        const fbTitle = document.getElementById('q-feedback-title');
+        const fbExp = document.getElementById('q-feedback-explanation');
+        fb.className = 'rounded-xl p-4 border space-y-2 fade-in';
+
+        if (isCorrect) {
+          fb.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:border-emerald-800');
+          fbTitle.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i><span class="text-emerald-800 dark:text-emerald-300">Верно!</span>';
+          fbExp.className = 'text-sm leading-relaxed text-emerald-900 dark:text-emerald-200';
+        } else {
+          fb.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:border-rose-800');
+          fbTitle.innerHTML = '<i data-lucide="x-circle" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i><span class="text-rose-800 dark:text-rose-300">Ошибка. Правильный ответ: ' + q.options[q.correct] + '</span>';
+          fbExp.className = 'text-sm leading-relaxed text-rose-900 dark:text-rose-200';
+        }
+        fbExp.textContent = q.explanation;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('btn-next-question').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (state.quiz.index < state.quiz.questions.length - 1) {
+        state.quiz.index += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(state.quiz.timerInterval);
+      const total = state.quiz.questions.length;
+      const correctCount = state.quiz.answers.filter(a => a.isCorrect).length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      const sec = Math.floor((Date.now() - state.quiz.startTime) / 1000);
+      const timeStr = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+      if (state.quiz.activeModuleId === 'daily-sprint') {
+        state.stats.dailyCompletedDate = getTodayStr();
+        saveState();
+      } else if (state.quiz.activeModuleId && state.quiz.activeModuleId !== 'mistakes') {
+        const prev = state.stats.bestScores[state.quiz.activeModuleId] || 0;
+        if (percent > prev) {
+          state.stats.bestScores[state.quiz.activeModuleId] = percent;
+          saveState();
+        }
+      }
+
+      const iconWrap = document.getElementById('res-icon-wrap');
+      const resTitle = document.getElementById('res-title');
+      const resSub = document.getElementById('res-subtitle');
+
+      if (percent >= 80) {
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center';
+        iconWrap.innerHTML = '<i data-lucide="trophy" class="w-8 h-8"></i>';
+        resTitle.textContent = 'Отличный уровень A2!';
+        resSub.textContent = 'Вы уверенно владеете материалом этого раздела.';
+      } else if (percent >= 55) {
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center';
+        iconWrap.innerHTML = '<i data-lucide="thumbs-up" class="w-8 h-8"></i>';
+        resTitle.textContent = 'Хороший результат!';
+        resSub.textContent = 'Есть несколько моментов, которые стоит закрепить в разделе «Ошибки».';
+      } else {
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center';
+        iconWrap.innerHTML = '<i data-lucide="book-open-check" class="w-8 h-8"></i>';
+        resTitle.textContent = 'Нужна дополнительная практика';
+        resSub.textContent = 'Изучите разбор ответов ниже и загляните в «Правила A2».';
+      }
+
+      document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-percent').textContent = `${percent}%`;
+      document.getElementById('res-time').textContent = timeStr;
+
+      const breakdown = document.getElementById('res-breakdown');
+      breakdown.innerHTML = state.quiz.questions.map((q, i) => {
+        const ans = state.quiz.answers[i];
+        const ok = ans && ans.isCorrect;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border ${ok ? 'border-emerald-200 dark:border-emerald-800' : 'border-rose-200 dark:border-rose-800'} p-4 space-y-2 shadow-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">${i + 1}. ${q.prompt}</div>
+              <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold ${ok ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'}">
+                ${ok ? 'Верно' : 'Ошибка'}
+              </span>
+            </div>
+            <div class="text-xs space-y-1">
+              ${!ok && ans ? `<div class="text-rose-600 dark:text-rose-400">Ваш ответ: <span class="font-medium">${q.options[ans.selected]}</span></div>` : ''}
+              <div class="text-emerald-700 dark:text-emerald-400">Правильный ответ: <span class="font-semibold">${q.options[q.correct]}</span></div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+
+      switchView('results');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==========================================
+    // WRITING TRAINER
+    // ==========================================
+    function openWriting() {
+      state.wr.index = 0;
+      switchView('writing');
+      renderWriting();
+    }
+
+    function renderWriting() {
+      const item = WRITING_DATA[state.wr.index];
+      state.wr.checked = false;
+      document.getElementById('wr-progress').textContent = `${state.wr.index + 1} / ${WRITING_DATA.length}`;
+      document.getElementById('wr-topic').textContent = item.topic;
+      document.getElementById('wr-level').textContent = item.level;
+      document.getElementById('wr-prompt').textContent = item.prompt;
+      document.getElementById('wr-hint').textContent = item.hint;
+      const ta = document.getElementById('wr-textarea');
+      ta.value = '';
+      ta.disabled = false;
+      document.getElementById('wr-feedback').classList.add('hidden');
+      document.getElementById('btn-wr-check').classList.remove('hidden');
+      document.getElementById('btn-wr-next').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function checkWriting() {
+      const item = WRITING_DATA[state.wr.index];
+      const text = document.getElementById('wr-textarea').value.trim();
+      if (text.length < 5) {
+        showToast('Напишите хотя бы небольшое предложение');
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      const words = text.split(/\s+/).filter(Boolean);
+      const hasCap = /^[A-Z]/.test(text);
+      const hasEndPunct = /[.!?]$/.test(text);
+      const matchedKeywords = item.keywords.filter(k => lower.includes(k));
+      const hasKeyword = matchedKeywords.length > 0;
+
+      const checks = [];
+      checks.push(words.length >= 4 ? '✓ Достаточная длина предложения.' : '⚠ Предложение слишком короткое — попробуйте добавить детали.');
+      checks.push(hasCap && hasEndPunct ? '✓ Заглавная буква и знак препинания на месте.' : '⚠ Проверьте заглавную букву в начале и точку/вопрос в конце.');
+      checks.push(hasKeyword ? `✓ Использована нужная конструкция (${matchedKeywords[0].trim()}).` : `⚠ Не найдены ключевые слова темы (${item.keywords.slice(0, 3).join(', ')}).`);
+
+      const isGood = words.length >= 4 && hasKeyword;
+      recordCategoryAndTopic('Writing', item.topic, isGood);
+      touchDailyStreak();
+      saveState();
+
+      const fb = document.getElementById('wr-feedback');
+      const title = document.getElementById('wr-feedback-title');
+      const list = document.getElementById('wr-feedback-list');
+      fb.className = 'rounded-xl p-4 border space-y-2.5 fade-in';
+      if (isGood) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-200');
+        title.textContent = 'Отличная работа!';
+      } else {
+        fb.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900', 'dark:bg-amber-950/40', 'dark:border-amber-800', 'dark:text-amber-200');
+        title.textContent = 'Есть над чем поработать:';
+      }
+      list.innerHTML = checks.map(c => `<li>${c}</li>`).join('');
+      document.getElementById('wr-model-answer').textContent = item.model;
+
+      document.getElementById('btn-wr-check').classList.add('hidden');
+      document.getElementById('btn-wr-next').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==========================================
+    // SPEAKING & PRONUNCIATION TRAINER
+    // ==========================================
+    function openSpeaking() {
+      state.sp.index = 0;
+      switchView('speaking');
+      renderSpeaking();
+    }
+
+    function renderSpeaking() {
+      const item = SPEAKING_DATA[state.sp.index];
+      document.getElementById('sp-progress').textContent = `${state.sp.index + 1} / ${SPEAKING_DATA.length}`;
+      document.getElementById('sp-topic').textContent = item.topic;
+      document.getElementById('sp-target-phrase').textContent = item.phrase;
+      document.getElementById('sp-ru-translation').textContent = item.ru;
+      document.getElementById('sp-result-box').classList.add('hidden');
+      document.getElementById('sp-fallback-box').classList.add('hidden');
+      document.getElementById('sp-record-label').textContent = 'Начать запись голоса';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function startSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        document.getElementById('sp-fallback-box').classList.remove('hidden');
+        return;
+      }
+
+      const item = SPEAKING_DATA[state.sp.index];
+      const recognition = new SpeechRec();
+      recognition.lang = state.accent;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const label = document.getElementById('sp-record-label');
+      label.textContent = 'Слушаю... говорите!';
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        evaluatePronunciation(item.phrase, transcript);
+      };
+
+      recognition.onerror = () => {
+        label.textContent = 'Начать запись голоса';
+        document.getElementById('sp-fallback-box').classList.remove('hidden');
+      };
+
+      recognition.onend = () => {
+        label.textContent = 'Записать ещё раз';
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        document.getElementById('sp-fallback-box').classList.remove('hidden');
+      }
+    }
+
+    function evaluatePronunciation(target, spoken) {
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, '').split(/\s+/).filter(Boolean);
+      const targetWords = clean(target);
+      const spokenWords = clean(spoken);
+
+      let matched = 0;
+      const breakdownHtml = targetWords.map(w => {
+        const hit = spokenWords.includes(w);
+        if (hit) matched += 1;
+        return `<span class="px-2 py-0.5 rounded-md text-xs font-semibold ${hit ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${w}</span>`;
+      }).join('');
+
+      const percent = targetWords.length > 0 ? Math.round((matched / targetWords.length) * 100) : 0;
+      recordCategoryAndTopic('Speaking', 'Pronunciation', percent >= 70);
+      touchDailyStreak();
+      saveState();
+
+      document.getElementById('sp-recognized-text').textContent = `«${spoken}»`;
+      const badge = document.getElementById('sp-match-badge');
+      badge.textContent = `${percent}% совпадение`;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${percent >= 75 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}`;
+      document.getElementById('sp-word-breakdown').innerHTML = breakdownHtml;
+      document.getElementById('sp-result-box').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // ANALYTICS VIEW
+    // ==========================================
+    function renderAnalytics() {
+      const cats = ['Grammar', 'Vocabulary', 'Reading', 'Listening', 'Writing', 'Speaking'];
+      const values = cats.map(c => {
+        const st = state.stats.categoryStats[c];
+        return st && st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+      });
+
+      const canvas = document.getElementById('analytics-chart');
+      if (analyticsChartInstance && typeof analyticsChartInstance.destroy === 'function') analyticsChartInstance.destroy();
+      if (window.Chart && canvas) {
+        const isDark = state.theme === 'dark';
+        analyticsChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: cats,
+            datasets: [{
+              label: 'Точность (%)',
+              data: values,
+              backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#06b6d4', '#f43f5e', '#8b5cf6'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { color: isDark ? '#1e293b' : '#f1f5f9' } },
+              x: { ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      } else if (canvas && canvas.getContext) {
+        // Lightweight native Canvas 2D bar chart fallback (CSP-safe)
+        const drawFallbackChart = () => {
+          const parent = canvas.parentElement;
+          const width = Math.max(260, (parent ? parent.clientWidth : 400));
+          const height = Math.max(220, (parent ? parent.clientHeight : 256));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const isDark = state.theme === 'dark';
+          const tickColor = isDark ? '#94a3b8' : '#64748b';
+          const gridColor = isDark ? '#1e293b' : '#f1f5f9';
+          const colors = ['#6366f1', '#10b981', '#f59e0b', '#06b6d4', '#f43f5e', '#8b5cf6'];
+          const padLeft = 36, padRight = 12, padTop = 22, padBottom = 34;
+          const plotW = width - padLeft - padRight;
+          const plotH = height - padTop - padBottom;
+
+          ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textBaseline = 'middle';
+
+          // Grid lines & Y-axis labels
+          [0, 25, 50, 75, 100].forEach(pct => {
+            const y = padTop + plotH - (pct / 100) * plotH;
+            ctx.strokeStyle = gridColor;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, y);
+            ctx.lineTo(width - padRight, y);
+            ctx.stroke();
+
+            ctx.fillStyle = tickColor;
+            ctx.textAlign = 'right';
+            ctx.fillText(String(pct), padLeft - 8, y);
+          });
+
+          // Bars & X-axis labels
+          const slotW = plotW / cats.length;
+          const barW = Math.min(44, Math.max(18, slotW * 0.6));
+          cats.forEach((label, i) => {
+            const val = values[i] || 0;
+            const cx = padLeft + slotW * i + slotW / 2;
+            const x = cx - barW / 2;
+            const barH = Math.max(val > 0 ? 4 : 2, (val / 100) * plotH);
+            const y = padTop + plotH - barH;
+            const r = Math.min(8, barW / 2, barH);
+
+            ctx.fillStyle = val > 0 ? colors[i % colors.length] : (isDark ? '#334155' : '#e2e8f0');
+            ctx.beginPath();
+            ctx.moveTo(x, padTop + plotH);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.lineTo(x + barW - r, y);
+            ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+            ctx.lineTo(x + barW, padTop + plotH);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = tickColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            if (val > 0) {
+              ctx.fillText(val + '%', cx, y - 4);
+            }
+            ctx.textBaseline = 'top';
+            const shortLabel = width < 380 ? label.slice(0, 5) : label;
+            ctx.fillText(shortLabel, cx, padTop + plotH + 10);
+          });
+        };
+        drawFallbackChart();
+        analyticsChartInstance = { destroy: () => {} };
+      }
+
+      // Weak topics
+      const weakWrap = document.getElementById('analytics-weak-topics');
+      const topicsArr = Object.entries(state.stats.topicStats)
+        .map(([topic, st]) => ({ topic, total: st.total, acc: Math.round((st.correct / st.total) * 100) }))
+        .filter(t => t.total > 0)
+        .sort((a, b) => a.acc - b.acc)
+        .slice(0, 5);
+
+      if (topicsArr.length === 0) {
+        weakWrap.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400">Пройдите хотя бы один тест, чтобы увидеть анализ слабых тем.</p>';
+      } else {
+        weakWrap.innerHTML = topicsArr.map(t => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">${t.topic}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Ответов: ${t.total} • Точность: ${t.acc}%</div>
+            </div>
+            <button data-train-topic="${t.topic}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shrink-0">
+              Тренировать
+            </button>
+          </div>
+        `).join('');
+
+        weakWrap.querySelectorAll('[data-train-topic]').forEach(btn => {
+          btn.addEventListener('click', () => startQuiz('topic', btn.dataset.trainTopic));
+        });
+      }
+    }
+
+    // ==========================================
+    // WORD ORDER, FLASHCARDS, IRREGULAR, MISTAKES, RULES
+    // ==========================================
+    function openWordOrder() {
+      state.wo.index = 0;
+      switchView('word-order');
+      renderWordOrder();
+    }
+
+    function renderWordOrder() {
+      const item = WORD_ORDER_DATA[state.wo.index];
+      state.wo.selectedIndices = [];
+      state.wo.checked = false;
+      state.wo.shuffledWords = shuffleArray(item.words.map((w, i) => ({ word: w, origIdx: i })));
+
+      document.getElementById('wo-progress').textContent = `${state.wo.index + 1} / ${WORD_ORDER_DATA.length}`;
+      document.getElementById('wo-topic').textContent = item.topic;
+      document.getElementById('wo-ru-prompt').textContent = item.ru;
+      document.getElementById('wo-feedback').classList.add('hidden');
+      document.getElementById('btn-wo-check').classList.remove('hidden');
+      document.getElementById('btn-wo-next').classList.add('hidden');
+      document.getElementById('btn-wo-clear').classList.remove('hidden');
+
+      renderWordOrderZones();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderWordOrderZones() {
+      const ansZone = document.getElementById('wo-answer-zone');
+      const bankZone = document.getElementById('wo-bank-zone');
+
+      if (state.wo.selectedIndices.length === 0) {
+        ansZone.innerHTML = '<span class="text-xs text-slate-400">Нажмите на слова ниже, чтобы собрать фразу...</span>';
+      } else {
+        ansZone.innerHTML = state.wo.selectedIndices.map((sIdx, pos) => `
+          <button data-wo-remove="${pos}" class="px-3 py-1.5 rounded-lg bg-sky-100 dark:bg-sky-900/60 text-sky-900 dark:text-sky-100 border border-sky-300 dark:border-sky-700 text-sm font-medium hover:bg-sky-200 dark:hover:bg-sky-800 transition-colors">
+            ${state.wo.shuffledWords[sIdx].word}
+          </button>
+        `).join('');
+      }
+
+      bankZone.innerHTML = state.wo.shuffledWords.map((obj, sIdx) => {
+        const used = state.wo.selectedIndices.includes(sIdx);
+        return `
+          <button data-wo-add="${sIdx}" ${used || state.wo.checked ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${used ? 'opacity-30 border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 cursor-default' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40'}">
+            ${obj.word}
+          </button>
+        `;
+      }).join('');
+
+      ansZone.querySelectorAll('[data-wo-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.wo.checked) return;
+          state.wo.selectedIndices.splice(Number(btn.dataset.woRemove), 1);
+          renderWordOrderZones();
+        });
+      });
+
+      bankZone.querySelectorAll('[data-wo-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.wo.checked) return;
+          state.wo.selectedIndices.push(Number(btn.dataset.woAdd));
+          renderWordOrderZones();
+        });
+      });
+    }
+
+    function checkWordOrder() {
+      const item = WORD_ORDER_DATA[state.wo.index];
+      if (state.wo.selectedIndices.length !== item.words.length) {
+        showToast('Используйте все слова из набора');
+        return;
+      }
+      state.wo.checked = true;
+      const userSentence = state.wo.selectedIndices.map(i => state.wo.shuffledWords[i].word).join(' ');
+      const targetSentence = item.words.join(' ');
+      const ok = userSentence === targetSentence;
+
+      recordCategoryAndTopic('Grammar', item.topic, ok);
+      touchDailyStreak();
+      saveState();
+
+      const fb = document.getElementById('wo-feedback');
+      const title = document.getElementById('wo-feedback-title');
+      const exp = document.getElementById('wo-feedback-exp');
+      fb.className = 'rounded-xl p-4 border space-y-1.5 fade-in';
+
+      if (ok) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:border-emerald-800');
+        title.className = 'font-semibold text-sm text-emerald-800 dark:text-emerald-300';
+        title.textContent = 'Отлично! Порядок слов верный.';
+        exp.className = 'text-sm text-emerald-900 dark:text-emerald-200';
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:border-rose-800');
+        title.className = 'font-semibold text-sm text-rose-800 dark:text-rose-300';
+        title.textContent = `Правильно: ${targetSentence}`;
+        exp.className = 'text-sm text-rose-900 dark:text-rose-200';
+      }
+      exp.textContent = item.exp;
+
+      document.getElementById('btn-wo-check').classList.add('hidden');
+      document.getElementById('btn-wo-clear').classList.add('hidden');
+      const nextBtn = document.getElementById('btn-wo-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = state.wo.index === WORD_ORDER_DATA.length - 1 ? 'Завершить' : 'Следующая фраза';
+      renderWordOrderZones();
+    }
+
+    function openFlashcards() {
+      state.fc.topic = 'Все';
+      buildFlashcardQueue();
+      switchView('flashcards');
+      renderFlashcards();
+    }
+
+    function buildFlashcardQueue() {
+      const pool = FLASHCARDS_DATA.filter(c =>
+        (state.fc.topic === 'Все' || c.topic === state.fc.topic) &&
+        !state.stats.masteredFlashcards.includes(c.id)
+      );
+      state.fc.queue = pool.length > 0
+        ? shuffleArray(pool)
+        : shuffleArray(FLASHCARDS_DATA.filter(c => state.fc.topic === 'Все' || c.topic === state.fc.topic));
+      state.fc.flipped = false;
+    }
+
+    function renderFlashcards() {
+      const topics = ['Все', ...new Set(FLASHCARDS_DATA.map(c => c.topic))];
+      const filtersWrap = document.getElementById('fc-filters');
+      filtersWrap.innerHTML = topics.map(t => `
+        <button data-fc-topic="${t}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.fc.topic === t ? 'bg-teal-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          ${t}
+        </button>
+      `).join('');
+
+      filtersWrap.querySelectorAll('[data-fc-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.fc.topic = btn.dataset.fcTopic;
+          buildFlashcardQueue();
+          renderFlashcards();
+        });
+      });
+
+      const card = state.fc.queue[0];
+      document.getElementById('fc-counter').textContent = `В очереди: ${state.fc.queue.length}`;
+      if (!card) return;
+
+      document.getElementById('fc-topic-badge').textContent = card.topic;
+      document.getElementById('fc-word').textContent = card.word;
+      document.getElementById('fc-phonetic').textContent = card.phonetic;
+      document.getElementById('fc-translation').textContent = card.ru;
+      document.getElementById('fc-example').textContent = `«${card.ex}»`;
+      document.getElementById('fc-back').classList.toggle('hidden', !state.fc.flipped);
+      document.getElementById('fc-tap-hint').classList.toggle('hidden', state.fc.flipped);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openIrregular() {
+      state.irreg = { list: shuffleArray(IRREGULAR_VERBS), index: 0, score: 0, total: 0, checked: false };
+      switchView('irregular');
+      renderIrregularTable();
+      renderIrregularQuestion();
+    }
+
+    function renderIrregularTable() {
+      document.getElementById('irreg-table-body').innerHTML = IRREGULAR_VERBS.map(v => `
+        <tr class="text-slate-700 dark:text-slate-300">
+          <td class="py-2 pr-3 font-semibold text-slate-900 dark:text-white">${v.v1}</td>
+          <td class="py-2 pr-3 font-mono">${v.v2}</td>
+          <td class="py-2 pr-3 font-mono">${v.v3}</td>
+          <td class="py-2 text-slate-500 dark:text-slate-400">${v.ru}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderIrregularQuestion() {
+      const v = state.irreg.list[state.irreg.index];
+      state.irreg.checked = false;
+      document.getElementById('irreg-score').textContent = `Счёт: ${state.irreg.score} / ${state.irreg.total}`;
+      document.getElementById('irreg-v1').textContent = v.v1;
+      document.getElementById('irreg-ru').textContent = v.ru;
+      const in2 = document.getElementById('irreg-input-v2');
+      const in3 = document.getElementById('irreg-input-v3');
+      in2.value = ''; in3.value = '';
+      in2.disabled = false; in3.disabled = false;
+      document.getElementById('irreg-feedback').classList.add('hidden');
+      document.getElementById('btn-irreg-check').classList.remove('hidden');
+      document.getElementById('btn-irreg-next').classList.add('hidden');
+      in2.focus();
+    }
+
+    function checkIrregular() {
+      if (state.irreg.checked) return;
+      const v = state.irreg.list[state.irreg.index];
+      const u2 = document.getElementById('irreg-input-v2').value.trim().toLowerCase();
+      const u3 = document.getElementById('irreg-input-v3').value.trim().toLowerCase();
+      if (!u2 || !u3) {
+        showToast('Заполните обе формы V2 и V3');
+        return;
+      }
+
+      state.irreg.checked = true;
+      state.irreg.total += 1;
+      const ok = u2 === v.v2 && u3 === v.v3;
+      if (ok) state.irreg.score += 1;
+      recordCategoryAndTopic('Grammar', 'Irregular Verbs', ok);
+      touchDailyStreak();
+      saveState();
+
+      document.getElementById('irreg-input-v2').disabled = true;
+      document.getElementById('irreg-input-v3').disabled = true;
+      document.getElementById('irreg-score').textContent = `Счёт: ${state.irreg.score} / ${state.irreg.total}`;
+
+      const fb = document.getElementById('irreg-feedback');
+      fb.className = 'rounded-xl p-3.5 border text-sm fade-in';
+      if (ok) {
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-300');
+        fb.textContent = `Верно! ${v.v1} – ${v.v2} – ${v.v3}`;
+      } else {
+        fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800', 'dark:bg-rose-950/40', 'dark:border-rose-800', 'dark:text-rose-300');
+        fb.textContent = `Правильные формы: ${v.v1} – ${v.v2} – ${v.v3}`;
+      }
+
+      document.getElementById('btn-irreg-check').classList.add('hidden');
+      document.getElementById('btn-irreg-next').classList.remove('hidden');
+    }
+
+    function renderMistakes() {
+      const list = document.getElementById('mistakes-list');
+      const btn = document.getElementById('btn-practice-mistakes');
+      const mistakeQuestions = QUESTIONS.filter(q => state.stats.mistakes.includes(q.id));
+      btn.disabled = mistakeQuestions.length === 0;
+
+      if (mistakeQuestions.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="check-check" class="w-6 h-6"></i>
+            </div>
+            <div class="font-bold text-slate-900 dark:text-white">Ошибок пока нет</div>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Если вы ошибётесь в тесте, вопрос автоматически появится здесь для повторения.</p>
+          </div>
+        `;
+      } else {
+        list.innerHTML = mistakeQuestions.map(q => `
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.topic}</span>
+              <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Ответ: ${q.options[q.correct]}</span>
+            </div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">${q.prompt}</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${q.explanation}</p>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRules(filterText = '') {
+      const grid = document.getElementById('rules-grid');
+      const query = filterText.trim().toLowerCase();
+      const filtered = RULES_DATA.filter(r =>
+        r.title.toLowerCase().includes(query) || r.summary.toLowerCase().includes(query) || r.tag.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500 dark:text-slate-400">Правила по запросу не найдены.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base">${r.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${r.tag}</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${r.summary}</p>
+          <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-800 dark:text-slate-200 font-medium">
+            <span class="text-slate-400 uppercase text-[10px] block mb-0.5">Пример</span>
+            ${r.example}
+          </div>
+          <div class="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3">
+            <strong>Важно:</strong> ${r.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // EXPORT / IMPORT
+    // ==========================================
+    function exportData() {
+      const payload = { exportedAt: new Date().toISOString(), theme: state.theme, mode: state.mode, accent: state.accent, levelFilter: state.levelFilter, stats: state.stats };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `a2_english_progress_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Файл прогресса скачан');
+    }
+
+    function importData(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data && data.stats) {
+            state.stats = {
+              answered: data.stats.answered || 0,
+              correct: data.stats.correct || 0,
+              bestScores: data.stats.bestScores || {},
+              mistakes: Array.isArray(data.stats.mistakes) ? data.stats.mistakes : [],
+              streak: data.stats.streak || 0,
+              lastActiveDate: data.stats.lastActiveDate || null,
+              dailyCompletedDate: data.stats.dailyCompletedDate || null,
+              masteredFlashcards: Array.isArray(data.stats.masteredFlashcards) ? data.stats.masteredFlashcards : [],
+              customQuestions: Array.isArray(data.stats.customQuestions) ? data.stats.customQuestions : [],
+              topicStats: data.stats.topicStats || {},
+              categoryStats: data.stats.categoryStats || {}
+            };
+          }
+          if (Array.isArray(data.customQuestions)) state.stats.customQuestions = data.customQuestions;
+          QUESTIONS = [...BASE_QUESTIONS, ...state.stats.customQuestions];
+          saveState();
+          renderDashboard();
+          document.getElementById('modal-data').classList.add('hidden');
+          showToast('Данные успешно импортированы');
+        } catch (err) {
+          showToast('Ошибка: некорректный JSON-файл');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==========================================
+    // EVENT LISTENERS
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme(state.theme);
+      renderDashboard();
+
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        saveState();
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+      document.getElementById('nav-brand-btn').addEventListener('click', () => switchView('dashboard'));
+
+      document.getElementById('mode-study-btn').addEventListener('click', () => { state.mode = 'study'; saveState(); renderDashboard(); });
+      document.getElementById('mode-exam-btn').addEventListener('click', () => { state.mode = 'exam'; saveState(); renderDashboard(); });
+
+      document.querySelectorAll('.level-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.levelFilter = btn.dataset.levelFilter;
+          saveState();
+          renderDashboard();
+        });
+      });
+
+      document.getElementById('accent-uk-btn').addEventListener('click', () => { state.accent = 'en-GB'; saveState(); renderDashboard(); showToast('Выбран британский акцент (UK)'); });
+      document.getElementById('accent-us-btn').addEventListener('click', () => { state.accent = 'en-US'; saveState(); renderDashboard(); showToast('Выбран американский акцент (US)'); });
+
+      // Quiz
+      document.getElementById('btn-start-full-exam').addEventListener('click', () => startQuiz('full-exam'));
+      document.getElementById('btn-start-daily').addEventListener('click', () => startQuiz('daily-sprint'));
+      document.getElementById('btn-exit-quiz').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-next-question').addEventListener('click', nextQuestion);
+      document.getElementById('btn-retry-quiz').addEventListener('click', () => startQuiz(state.quiz.activeModuleId));
+      document.getElementById('btn-back-dashboard').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-practice-mistakes').addEventListener('click', () => startQuiz('mistakes'));
+
+      // Audio
+      document.getElementById('btn-speak-question').addEventListener('click', () => { const q = state.quiz.questions[state.quiz.index]; if (q) speakEnglish(q.audioText || q.speakText || q.prompt); });
+      document.getElementById('btn-play-audio').addEventListener('click', () => { const q = state.quiz.questions[state.quiz.index]; if (q && q.audioText) speakEnglish(q.audioText, 0.95); });
+      document.getElementById('btn-play-slow').addEventListener('click', () => { const q = state.quiz.questions[state.quiz.index]; if (q && q.audioText) speakEnglish(q.audioText, 0.72); });
+      document.getElementById('btn-toggle-transcript').addEventListener('click', (e) => {
+        const hidden = document.getElementById('q-context-text').classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Показать текст' : 'Скрыть текст';
+      });
+
+      // Writing
+      document.getElementById('btn-open-writing').addEventListener('click', openWriting);
+      document.getElementById('btn-exit-writing').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-wr-check').addEventListener('click', checkWriting);
+      document.getElementById('btn-wr-speak-model').addEventListener('click', () => speakEnglish(WRITING_DATA[state.wr.index].model));
+      document.getElementById('btn-wr-next').addEventListener('click', () => {
+        if (state.wr.index < WRITING_DATA.length - 1) { state.wr.index += 1; renderWriting(); }
+        else { showToast('Все задания Writing пройдены!'); switchView('dashboard'); }
+      });
+
+      // Speaking
+      document.getElementById('btn-open-speaking').addEventListener('click', openSpeaking);
+      document.getElementById('btn-exit-speaking').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-sp-listen').addEventListener('click', () => speakEnglish(SPEAKING_DATA[state.sp.index].phrase));
+      document.getElementById('btn-sp-record').addEventListener('click', startSpeechRecognition);
+      document.getElementById('btn-sp-next').addEventListener('click', () => {
+        state.sp.index = (state.sp.index + 1) % SPEAKING_DATA.length;
+        renderSpeaking();
+      });
+
+      // Word Order
+      document.getElementById('btn-open-word-order').addEventListener('click', openWordOrder);
+      document.getElementById('btn-exit-wo').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-wo-clear').addEventListener('click', () => { state.wo.selectedIndices = []; renderWordOrderZones(); });
+      document.getElementById('btn-wo-check').addEventListener('click', checkWordOrder);
+      document.getElementById('btn-wo-next').addEventListener('click', () => {
+        if (state.wo.index < WORD_ORDER_DATA.length - 1) { state.wo.index += 1; renderWordOrder(); }
+        else { showToast('Все фразы пройдены!'); switchView('dashboard'); }
+      });
+      document.getElementById('btn-wo-speak').addEventListener('click', () => speakEnglish(WORD_ORDER_DATA[state.wo.index].words.join(' ')));
+
+      // Flashcards
+      document.getElementById('btn-open-flashcards').addEventListener('click', openFlashcards);
+      document.getElementById('btn-exit-fc').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('fc-card').addEventListener('click', (e) => {
+        if (e.target.closest('#btn-fc-speak')) return;
+        state.fc.flipped = !state.fc.flipped;
+        renderFlashcards();
+      });
+      document.getElementById('btn-fc-speak').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.fc.queue[0]) speakEnglish(state.fc.queue[0].word);
+      });
+      document.getElementById('btn-fc-repeat').addEventListener('click', () => {
+        const card = state.fc.queue.shift();
+        if (card) state.fc.queue.push(card);
+        state.fc.flipped = false;
+        renderFlashcards();
+      });
+      document.getElementById('btn-fc-know').addEventListener('click', () => {
+        const card = state.fc.queue.shift();
+        if (card && !state.stats.masteredFlashcards.includes(card.id)) {
+          state.stats.masteredFlashcards.push(card.id);
+          touchDailyStreak();
+          saveState();
+        }
+        if (state.fc.queue.length === 0) { showToast('Все карточки повторены!'); buildFlashcardQueue(); }
+        state.fc.flipped = false;
+        renderFlashcards();
+      });
+
+      // Irregular Verbs
+      document.getElementById('btn-open-irregular').addEventListener('click', openIrregular);
+      document.getElementById('btn-exit-irreg').addEventListener('click', () => switchView('dashboard'));
+      document.getElementById('btn-toggle-irreg-table').addEventListener('click', () => document.getElementById('irreg-table-wrap').classList.toggle('hidden'));
+      document.getElementById('btn-irreg-speak').addEventListener('click', () => {
+        const v = state.irreg.list[state.irreg.index];
+        if (v) speakEnglish(`${v.v1}, ${v.v2}, ${v.v3}`);
+      });
+      document.getElementById('btn-irreg-check').addEventListener('click', checkIrregular);
+      document.getElementById('btn-irreg-next').addEventListener('click', () => {
+        state.irreg.index = (state.irreg.index + 1) % state.irreg.list.length;
+        renderIrregularQuestion();
+      });
+
+      // Rules search
+      document.getElementById('rules-search').addEventListener('input', (e) => renderRules(e.target.value));
+
+      // Data modal
+      const dataModal = document.getElementById('modal-data');
+      document.getElementById('btn-open-data').addEventListener('click', () => dataModal.classList.remove('hidden'));
+      document.getElementById('btn-close-data').addEventListener('click', () => dataModal.classList.add('hidden'));
+      document.getElementById('btn-export-json').addEventListener('click', exportData);
+      document.getElementById('input-import-json').addEventListener('change', (e) => { if (e.target.files[0]) importData(e.target.files[0]); });
+
+      // Reset modal
+      const resetModal = document.getElementById('modal-reset');
+      document.getElementById('btn-open-reset').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state.stats = {
+          answered: 0, correct: 0, bestScores: {}, mistakes: [],
+          streak: 0, lastActiveDate: null, dailyCompletedDate: null,
+          masteredFlashcards: [], customQuestions: [], topicStats: {}, categoryStats: {}
+        };
+        QUESTIONS = [...BASE_QUESTIONS];
+        saveState();
+        resetModal.classList.add('hidden');
+        renderDashboard();
+        showToast('Статистика сброшена');
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (state.view === 'quiz') {
+          if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = Number(e.key) - 1;
+            const q = state.quiz.questions[state.quiz.index];
+            if (q && idx < q.options.length && state.quiz.selectedOption === null) handleOptionSelect(idx);
+          } else if (e.key === 'Enter' && state.quiz.selectedOption !== null) {
+            nextQuestion();
+          }
+        } else if (state.view === 'irregular' && e.key === 'Enter') {
+          if (!state.irreg.checked) checkIrregular();
+          else document.getElementById('btn-irreg-next').click();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.view === 'analytics') renderAnalytics();
+      });
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
